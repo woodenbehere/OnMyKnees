@@ -58,6 +58,11 @@
   --gold:#d7b462; --gold-text:#d7b462; --gold-ink:#2b2008; --gold-soft:#3a3018; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
   --note:#2c2614; --note-ink:#e6d39c; --sky1:#0d1630; --sky2:#3b3560; --sky3:#a76a5a; --hill:#070b16; --hill2:#111a2e; color-scheme:dark}
 
+
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px;display:flex;flex-direction:column;gap:20px}
+.main{display:flex;flex-direction:column;gap:20px}
+.col{display:flex;flex-direction:column;gap:20px;min-width:0}
 @media (min-width:640px){
   .wrap{max-width:1040px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
   .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
