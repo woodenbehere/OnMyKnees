@@ -1,0 +1,16 @@
+{
+  "name": "On My Knees",
+  "short_name": "On My Knees",
+  "description": "A morning prayer for my marriage: the Sign of the Cross, a daily verse from the Douay-Rheims or World English Bible, a prayer to say and do the right things, with streaks, a calendar and achievements.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f1ea",
+  "theme_color": "#1f3a64",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
