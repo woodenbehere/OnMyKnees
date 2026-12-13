@@ -284,7 +284,7 @@ textarea.notepad{min-height:224px;line-height:32px;padding:4px 12px;margin-top:6
 
 
 /* icon row + swipeable prayer box (like Rose Garden of Mary) */
-.pr-row{display:flex;gap:3px;justify-content:space-between;margin:10px 0 10px;max-width:600px}
+.pr-row{display:flex;gap:3px;justify-content:space-between;margin:10px 0 10px}
 .pr-ic{flex:1 1 0;min-width:0;aspect-ratio:1;max-width:46px;padding:3px;border:none;background:none;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent;color:var(--bud-edge);position:relative}
 .pr-ic svg{display:block;width:100%;height:100%;overflow:visible}
 .pr-ic svg *{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s,fill .35s}
@@ -298,14 +298,14 @@ textarea.notepad{min-height:224px;line-height:32px;padding:4px 12px;margin-top:6
 .pr-ic.gold svg{filter:drop-shadow(0 0 3px var(--glow))}
 .pr-ic.pop svg{animation:prpop .45s cubic-bezier(.2,.9,.25,1.3)}
 @keyframes prpop{0%{transform:scale(.7)}100%{transform:scale(1)}}
-.next-prayer{touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--deep-soft);border-radius:12px;padding:10px 14px 12px;margin:0 0 14px;max-width:600px}
+.next-prayer{touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--deep-soft);border-radius:12px;padding:10px 14px 12px;margin:0 0 14px}
 .next-prayer.all-done{background:var(--gold-soft)}
 .next-prayer .np-label{display:block;font-family:var(--f-ui);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--deep);font-weight:600;margin-bottom:2px}
 .next-prayer.all-done .np-label{color:var(--gold-text)}
 .next-prayer .np-hint{float:right;font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--muted)}
 .next-prayer .np-of{text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)}
 .next-prayer .np-sub{font-family:var(--f-ui);font-size:13px;color:var(--muted);margin:0 0 6px}
-.next-prayer .prayer{padding:0}
+.next-prayer .prayer{padding:0;max-width:none}
 .next-prayer .prayer p:last-child{margin-bottom:0}
 .np-nav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
 .np-nav button{border:1px solid var(--line);background:var(--paper);border-radius:18px;min-height:40px;padding:0 14px;font-family:var(--f-ui);font-size:14px;font-weight:500;color:var(--deep)}
@@ -605,7 +605,7 @@ const PR_STEPS=[
 ];
 const PR_N=PR_STEPS.length;
 
-const APP_VERSION="2";
+const APP_VERSION="3";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="onmyknees-data", THEME_KEY="onmyknees-theme", PIN_KEY="onmyknees-pin";
 const $=id=>document.getElementById(id);
