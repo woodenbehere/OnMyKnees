@@ -277,11 +277,40 @@ textarea.notepad{min-height:224px;line-height:32px;padding:4px 12px;margin-top:6
 .site-foot a:hover{text-decoration:underline}
 .site-foot .mail-link{display:inline-grid;place-items:center;min-width:24px;min-height:32px}
 /* gold for finished parts of the prayers */
-#prayBody > details.sec-done > summary{color:var(--gold-text)}
+/* (sections replaced by the icon row in v2) */
 #prayBody > details.sec-done > summary .n{background:var(--gold);box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--gold)}
 #prayBody > details.sec-done > .prayer,#prayBody > details.sec-done > .prayer :is(p,li,h4,strong,em,span,summary,ol){color:var(--gold-text)!important;transition:color .4s}
 
 
+
+/* icon row + swipeable prayer box (like Rose Garden of Mary) */
+.pr-row{display:flex;gap:3px;justify-content:space-between;margin:10px 0 10px;max-width:600px}
+.pr-ic{flex:1 1 0;min-width:0;aspect-ratio:1;max-width:46px;padding:3px;border:none;background:none;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent;color:var(--bud-edge);position:relative}
+.pr-ic svg{display:block;width:100%;height:100%;overflow:visible}
+.pr-ic svg *{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s,fill .35s}
+.pr-ic svg .f{fill:transparent}
+.pr-ic.on{color:var(--dawn)}
+.pr-ic.on svg .f{fill:var(--dawn-soft)}
+.pr-ic.on svg{filter:drop-shadow(0 0 3px var(--glow))}
+.pr-ic.cur{color:var(--deep);background:var(--deep-soft)}
+.pr-ic.gold{color:var(--gold-text)}
+.pr-ic.gold svg .f{fill:var(--gold-soft)}
+.pr-ic.gold svg{filter:drop-shadow(0 0 3px var(--glow))}
+.pr-ic.pop svg{animation:prpop .45s cubic-bezier(.2,.9,.25,1.3)}
+@keyframes prpop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.next-prayer{touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--deep-soft);border-radius:12px;padding:10px 14px 12px;margin:0 0 14px;max-width:600px}
+.next-prayer.all-done{background:var(--gold-soft)}
+.next-prayer .np-label{display:block;font-family:var(--f-ui);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--deep);font-weight:600;margin-bottom:2px}
+.next-prayer.all-done .np-label{color:var(--gold-text)}
+.next-prayer .np-hint{float:right;font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--muted)}
+.next-prayer .np-of{text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)}
+.next-prayer .np-sub{font-family:var(--f-ui);font-size:13px;color:var(--muted);margin:0 0 6px}
+.next-prayer .prayer{padding:0}
+.next-prayer .prayer p:last-child{margin-bottom:0}
+.np-nav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.np-nav button{border:1px solid var(--line);background:var(--paper);border-radius:18px;min-height:40px;padding:0 14px;font-family:var(--f-ui);font-size:14px;font-weight:500;color:var(--deep)}
+.np-nav button:disabled{opacity:.35;cursor:default}
+.np-nav .np-amen{background:var(--deep);border-color:var(--deep);color:var(--paper)}
 /* ---------- On My Knees ---------- */
 .dawn-box{position:relative;margin:-4px -6px 0;border-radius:14px;overflow:hidden}
 .dawn{display:block;width:100%;height:auto;max-height:40vh}
@@ -322,6 +351,7 @@ summary .st-t{min-width:0}
 .day-info b{font-family:var(--f-display);font-size:21px;font-weight:600;display:block;color:var(--deep)}
 .kneel-note{font-family:var(--f-ui);font-size:13px;color:var(--muted);margin:0 0 12px;display:flex;gap:8px;align-items:center}
 #prayBody .verse{font-size:calc(18.5px*var(--ps))}
+#prayBody .next-prayer .np-sub{font-size:calc(13px*var(--ps))}
 #prayBody .pick-chips button{font-size:calc(16px*var(--ps))}
 .cross-mark{color:var(--dawn);font-family:var(--f-ui);font-weight:600;margin-right:6px}
 /* medals */
@@ -551,7 +581,31 @@ const SCRIPTURE=[
   {theme:"Wisdom from above",dr:{ref:"James 3:17-18",text:"But the wisdom, that is from above, first indeed is chaste, then peaceable, modest, easy to be persuaded, consenting to the good, full of mercy and good fruits, without judging, without dissimulation. And the fruit of justice is sown in peace, to them that make peace."},web:{ref:"James 3:17-18",text:"But the wisdom that is from above is first pure, then peaceful, gentle, reasonable, full of mercy and good fruits, without partiality, and without hypocrisy. Now the fruit of righteousness is sown in peace by those who make peace."}}
 ];
 
-const APP_VERSION="1";
+
+/* One icon for each part of the morning prayers, in order. */
+const PR_ICONS={
+  cross:`<circle class="f" cx="12" cy="12" r="10"/><path d="M12 5.5v13M7.5 10h9"/>`,
+  book:`<path class="f" d="M12 6.5C9.8 5 6.6 4.6 3.5 5.2v12.6c3.1-.6 6.3-.2 8.5 1.3 2.2-1.5 5.4-1.9 8.5-1.3V5.2c-3.1-.6-6.3-.2-8.5 1.3z"/><path d="M12 6.5v12.6"/>`,
+  rings:`<circle class="f" cx="9" cy="13.5" r="5.5"/><circle cx="15" cy="13.5" r="5.5"/><path d="M13.4 4.6 15 3l1.6 1.6L15 6.2z"/>`,
+  heart:`<path class="f" d="M12 20s-7.5-4.6-7.5-10.1A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.3C19.5 15.4 12 20 12 20z"/><path d="M12 11.2v4.6M9.7 13.5h4.6"/>`,
+  hands:`<path class="f" d="M12 3c-1.4 0-2.5 2.6-2.5 6v5.6L6.8 17.7V21h10.4v-3.3l-2.7-3.1V9c0-3.4-1.1-6-2.5-6z"/><path d="M12 4.2v11.2M6.8 18h10.4M9.5 10.2c-1.3.5-2 1.6-2 2.9M14.5 10.2c1.3.5 2 1.6 2 2.9"/>`,
+  rose:`<path class="f" d="M12 4.2c3.7 0 6.3 2.5 6.3 5.8 0 3.4-2.8 5.9-6.3 5.9S5.7 13.4 5.7 10c0-3.3 2.6-5.8 6.3-5.8z"/><path d="M12 7.3c1.6 0 2.7 1.1 2.7 2.6s-1.2 2.6-2.7 2.6-2.4-1-2.4-2.3 1-2 2.1-2M12 15.9V21M12 18.6c-1.4-.2-2.6-1-3.2-2.2 1.4-.1 2.6.6 3.2 2.2zM12 19.6c1.4-.3 2.5-1.2 3-2.4-1.4 0-2.5.8-3 2.4z"/>`,
+  trinity:`<path class="f" d="M12 5 19.5 18h-15z"/><path d="M12 1.5v1.6M4.2 4.6l1.1 1.1M19.8 4.6l-1.1 1.1M2 11.6h1.6M20.4 11.6H22"/><circle cx="12" cy="13.3" r="1.6"/>`,
+  family:`<path class="f" d="M4 11 12 4l8 7v9H4z"/><path d="M12 8v4.5M10 10h4"/><path d="M9.6 20v-3.6a2.4 2.4 0 0 1 4.8 0V20"/>`
+};
+const PR_STEPS=[
+  {id:"sign",   icon:"cross",  title:"Sign of the Cross"},
+  {id:"scrip",  icon:"book",   title:"Today’s Scripture"},
+  {id:"marriage",icon:"rings", title:"Prayer for My Marriage"},
+  {id:"resol",  icon:"heart",  title:"Today I Will…"},
+  {id:"father", icon:"hands",  title:"Our Father"},
+  {id:"hail",   icon:"rose",   title:"Hail Mary"},
+  {id:"glory",  icon:"trinity",title:"Glory Be"},
+  {id:"closing",icon:"family", title:"Closing"}
+];
+const PR_N=PR_STEPS.length;
+
+const APP_VERSION="2";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="onmyknees-data", THEME_KEY="onmyknees-theme", PIN_KEY="onmyknees-pin";
 const $=id=>document.getElementById(id);
@@ -909,28 +963,43 @@ function render(){drawToday();drawResol();drawDailyNote();drawStats();drawCal();
 let prayCtx={k:todayK()};
 function applyBible(){$("bibleBtn").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===bible))}
 const lines=arr=>arr.map(([who,t])=>who==="rub"?`<p class="rub">${esc(t)}</p>`:`<p class="ln">${esc(t)}</p>`).join("");
-function drawPrayers(){
-  const P=PRAYERS,k=prayCtx.k,t=todayK();
-  $("prayTitle").textContent=k===t?"Morning Prayers":"Morning Prayers";applyBible();
-  let h=`<div class="day-info"><b>${k===t?"This morning":esc(fmtLong(fromDk(k)))}</b>${k===t?esc(fmtLong(fromDk(k))):"Praying for a past morning"}</div>`;
-  const sec=(n,title,sub,body)=>`<details><summary><span class="n">${n}</span><span class="st-t">${title}${sub?`<span class="sum-sub">${esc(sub)}</span>`:""}</span></summary><div class="prayer">${body}</div></details>`;
-  let i=1;
-  h+=sec(i++,"Sign of the Cross","On your knees",lines(P.signOfCross));
-  const sc=scripture(k);
-  h+=sec(i++,"Today’s Scripture",`${sc.theme} · ${sc.ref}`,`<p class="ref-line">${esc(sc.ref)} · ${sc.bible}</p><p class="ln verse">${esc(sc.text)}</p><p class="rub">Read it slowly, and let one phrase stay with you today.</p>`);
-  h+=sec(i++,"Prayer for My Marriage","Help me to say and do the right things",lines(P.marriage));
-  const rs=resolGet(k);
-  h+=sec(i++,"Today I Will…",rs||"One small thing for her",`<p class="rub">${esc(P.resolveRubric)}</p>${rs?`<p class="ln resol-text" style="font-size:inherit">${esc(rs)}</p><button class="link-btn" id="sheetResolChange">Choose another</button>`:chipsHtml(k)+`<p class="rub" style="margin-top:10px">Or write your own on the main page.</p>`}`);
-  h+=sec(i++,"Our Father","",lines(P.ourFather));
-  h+=sec(i++,"Hail Mary","",lines(P.hailMary));
-  h+=sec(i++,"Glory Be","",lines(P.gloryBe));
-  h+=sec(i++,"Closing","Sign of the Cross",lines(P.closing));
-  h+=`<div id="doneSlot" style="margin-top:14px">${doneBox()}</div>`;
-  $("prayBody").innerHTML=h;
-  if($("sheetResolChange"))$("sheetResolChange").onclick=()=>{delete state.resolutions[k];save();render();evalBadges(false);redrawKeepingPlace()};
-  applySecDone();bindDone();
+function stepBody(i){
+  const P=PRAYERS,k=prayCtx.k,st=PR_STEPS[i];
+  if(st.id==="sign")return{sub:"On your knees",body:lines(P.signOfCross)};
+  if(st.id==="scrip"){const sc=scripture(k);return{sub:`${sc.theme} · ${sc.ref}`,body:`<p class="ref-line">${esc(sc.ref)} · ${sc.bible}</p><p class="ln verse">${esc(sc.text)}</p><p class="rub">Read it slowly, and let one phrase stay with you today.</p>`}}
+  if(st.id==="marriage")return{sub:"Help me to say and do the right things",body:lines(P.marriage)};
+  if(st.id==="resol"){const rs=resolGet(k);return{sub:rs?"":"One small thing for her",body:`<p class="rub">${esc(P.resolveRubric)}</p>${rs?`<p class="ln resol-text" style="font-size:inherit">${esc(rs)}</p><button class="link-btn" id="sheetResolChange">Choose another</button>`:chipsHtml(k)+`<p class="rub" style="margin-top:10px">Or write your own on the main page.</p>`}`}}
+  if(st.id==="father")return{sub:"",body:lines(P.ourFather)};
+  if(st.id==="hail")return{sub:"",body:lines(P.hailMary)};
+  if(st.id==="glory")return{sub:"",body:lines(P.gloryBe)};
+  return{sub:"Holy Family · Sign of the Cross",body:lines(P.closing)};
 }
-// the finish button at the very bottom: the morning counts only when it is pressed
+function drawPrayers(){
+  const k=prayCtx.k,t=todayK();
+  $("prayTitle").textContent="Morning Prayers";applyBible();
+  let h=`<div class="day-info"><b>${k===t?"This morning":esc(fmtLong(fromDk(k)))}</b>${k===t?esc(fmtLong(fromDk(k))):"Praying for a past morning"}</div>`;
+  h+=`<div class="pr-row" id="prRow" role="group" aria-label="Morning prayers"></div><div class="next-prayer" id="nextPrayer" aria-live="polite"></div>`;
+  h+=`<div id="doneSlot" style="margin-top:6px">${doneBox()}</div>`;
+  $("prayBody").innerHTML=h;
+  drawSteps();bindDone();
+}
+// c = how many prayers are said (0..8); the box shows the one you're on
+function drawSteps(pop){
+  const k=prayCtx.k,c=stepCount(k),all=c>=PR_N;
+  $("prRow").innerHTML=PR_STEPS.map((st,i)=>`<button type="button" class="pr-ic${all?" on gold":i<c?" on":i===c?" cur":""}${pop===i?" pop":""}" data-i="${i}" aria-label="${esc(st.title)}${i<c?", said":""}" title="${esc(st.title)}"><svg viewBox="0 0 24 24" aria-hidden="true">${PR_ICONS[st.icon]}</svg></button>`).join("");
+  const box=$("nextPrayer");box.classList.toggle("all-done",all);
+  if(all){box.innerHTML=`<span class="np-label">All prayers said <span class="np-hint">Swipe → to go back</span></span><div class="prayer"><p class="ln">Every part of this morning’s prayers is prayed. ${state.days[k]?"Thanks be to God.":"Tap “Amen” below to count this morning."}</p></div><div class="np-nav"><button type="button" data-step="-1">‹ Back</button></div>`;return}
+  const st=PR_STEPS[c],b=stepBody(c);
+  box.innerHTML=`<span class="np-label">${esc(st.title)} <span class="np-of">· ${c+1} of ${PR_N}</span><span class="np-hint">${c===0?"Swipe ←":"Swipe ← →"}</span></span>${b.sub?`<p class="np-sub">${esc(b.sub)}</p>`:""}<div class="prayer">${b.body}</div><div class="np-nav"><button type="button" data-step="-1"${c===0?" disabled":""}>‹ Back</button><button type="button" class="np-amen" data-step="1">${c===PR_N-1?"Amen ✓":"Amen ›"}</button></div>`;
+  if($("sheetResolChange"))$("sheetResolChange").onclick=()=>{delete state.resolutions[k];save();render();evalBadges(false);redrawKeepingPlace()};
+}
+function setStep(n,viaSwipe){
+  const k=prayCtx.k,old=stepCount(k);n=Math.max(0,Math.min(PR_N,n));if(n===old)return;
+  stepState(k,n);drawSteps(n>old?n-1:undefined);
+  const sh=$("prayOverlay").querySelector(".sheet"),row=$("prRow"),r=row.getBoundingClientRect(),sr=sh.getBoundingClientRect(),head=sh.querySelector(".sheet-head").offsetHeight;
+  if(r.top<sr.top+head||r.top>sr.top+sr.height*.5)sh.scrollTo({top:Math.max(0,sh.scrollTop+r.top-sr.top-head-4),behavior:"smooth"});   // keep the icons and the prayer at the top
+  if(n===PR_N&&!state.days[k]){const f=$("finishBtn");if(f)setTimeout(()=>f.scrollIntoView({behavior:"smooth",block:"nearest"}),300)}
+}
 function doneBox(){
   const k=prayCtx.k,t=todayK(),d=state.days[k];
   if(d){const st=streaks();
@@ -940,28 +1009,38 @@ function doneBox(){
 }
 function bindDone(){
   const f=$("finishBtn");if(f)f.onclick=()=>{const k=prayCtx.k;addDay(k,{src:"app",bible});
-    const done=secDone(k);[...$("prayBody").querySelectorAll(":scope > details")].forEach((_,i)=>{if(!done.includes(i+1))done.push(i+1)});saveSec();applySecDone();
+    stepState(k,PR_N);drawSteps();
     $("doneSlot").innerHTML=doneBox();bindDone();toast("Prayers finished. Thanks be to God.")};
   const u=$("unmarkDoneBtn");if(u)u.onclick=()=>{const k=prayCtx.k;confirmBox(k===todayK()?"Unmark today?":"Unmark this day?","This day will show as not prayed, and its prayers go back to the start: no gold.","Unmark",()=>{unmarkDay(k);toast("Day unmarked")})};
 }
-/* Opening a section yourself turns every section before it gold (kept for today only, per day of prayers). */
-let secState={day:"",d:{}};try{secState=JSON.parse(localStorage.getItem(LS_KEY+"-sec")||"null")||secState}catch(e){}
-function secDone(k){const t=new Date().toDateString();if(secState.day!==t)secState={day:t,d:{}};return secState.d[k]||(secState.d[k]=[])}
-function saveSec(){try{localStorage.setItem(LS_KEY+"-sec",JSON.stringify(secState))}catch(err){}}
-function applySecDone(){const done=secDone(prayCtx.k);
-  [...$("prayBody").querySelectorAll(":scope > details")].forEach((d,i)=>d.classList.toggle("sec-done",done.includes(i+1)))}
+/* How far you are in each day's prayers (kept for today only). A counted day shows all gold. */
+let secState={day:"",d:{}};try{secState=JSON.parse(localStorage.getItem(LS_KEY+"-step")||"null")||secState}catch(e){}
+function stepMap(){const t=new Date().toDateString();if(secState.day!==t)secState={day:t,d:{}};return secState.d}
+function stepCount(k){const m=stepMap();if(state.days[k])return PR_N;return Math.min(PR_N,m[k]||0)}
+function stepState(k,n){stepMap()[k]=n;try{localStorage.setItem(LS_KEY+"-step",JSON.stringify(secState))}catch(err){}}
+function clearSecGold(k){const m=stepMap();delete m[k];try{localStorage.setItem(LS_KEY+"-step",JSON.stringify(secState))}catch(err){}
+  if(!$("prayOverlay").hidden&&prayCtx.k===k)drawSteps()}
 $("prayBody").addEventListener("click",e=>{
-  const sm=e.target.closest("summary");if(!sm)return;const d=sm.parentElement;
-  if(d.parentElement!==$("prayBody")||d.open)return;   // only when you open a section yourself
-  const idx=[...$("prayBody").querySelectorAll(":scope > details")].indexOf(d)+1;if(idx<2)return;
-  const done=secDone(prayCtx.k);let changed=false;for(let i=1;i<idx;i++)if(!done.includes(i)){done.push(i);changed=true}
-  if(changed){saveSec();applySecDone()}
+  const ic=e.target.closest(".pr-ic");
+  if(ic){const i=+ic.dataset.i,c=stepCount(prayCtx.k);if(state.days[prayCtx.k]){toast("Unmark the day to change its prayers");return}setStep(i+1===c?i:i+1);return}   // tap an icon: said through it; tap the last said one to take it back
+  const nb=e.target.closest("[data-step]");if(nb){if(state.days[prayCtx.k]&&+nb.dataset.step<0){toast("Unmark the day to change its prayers");return}setStep(stepCount(prayCtx.k)+(+nb.dataset.step))}
 });
-function clearSecGold(k){if(secState.d)delete secState.d[k];saveSec();if(!$("prayOverlay").hidden&&prayCtx.k===k)applySecDone()}
+/* Swipe the prayer box: left = Amen, on to the next prayer; right = back one. */
+let swipe=null;
+$("prayBody").addEventListener("touchstart",e=>{const box=e.target.closest(".next-prayer");if(!box||e.touches.length!==1)return;
+  swipe={box,x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,horiz:null}},{passive:true});
+$("prayBody").addEventListener("touchmove",e=>{if(!swipe)return;const t=e.touches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;
+  if(swipe.horiz===null&&(Math.abs(dx)>8||Math.abs(dy)>8))swipe.horiz=Math.abs(dx)>Math.abs(dy);
+  if(swipe.horiz){swipe.dx=dx;swipe.box.style.transition="none";swipe.box.style.transform=`translateX(${dx*.5}px)`;swipe.box.style.opacity=String(1-Math.min(.5,Math.abs(dx)/400))}},{passive:true});
+function endSwipe(){if(!swipe)return;const {box,dx,horiz}=swipe;swipe=null;
+  box.style.transition="transform .2s,opacity .2s";box.style.transform="";box.style.opacity="";
+  if(horiz&&Math.abs(dx)>=50){const k=prayCtx.k;if(state.days[k]){if(dx>0)toast("Unmark the day to change its prayers");return}setStep(stepCount(k)+(dx<0?1:-1),true)}}
+$("prayBody").addEventListener("touchend",endSwipe);$("prayBody").addEventListener("touchcancel",()=>{if(swipe){swipe.box.style.transform="";swipe.box.style.opacity="";swipe=null}});
+document.addEventListener("keydown",e=>{if($("prayOverlay").hidden||!$("confirmOverlay").hidden)return;if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName||""))return;
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){if(state.days[prayCtx.k])return;e.preventDefault();setStep(stepCount(prayCtx.k)+(e.key==="ArrowRight"?1:-1))}});
 function redrawKeepingPlace(){
   if($("prayOverlay").hidden)return;
-  const sh=$("prayOverlay").querySelector(".sheet"),y=sh.scrollTop,open=[...$("prayBody").querySelectorAll("details")].map(d=>d.open);
-  drawPrayers();[...$("prayBody").querySelectorAll("details")].forEach((d,i)=>{if(i<open.length)d.open=open[i]});sh.scrollTop=y;
+  const sh=$("prayOverlay").querySelector(".sheet"),y=sh.scrollTop;drawPrayers();sh.scrollTop=y;
 }
 function openPrayers(k){prayCtx={k};show("prayOverlay");drawPrayers();$("prayOverlay").querySelector(".sheet").scrollTop=0}
 $("prayClose").onclick=()=>hide("prayOverlay");
