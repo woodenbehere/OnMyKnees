@@ -285,17 +285,19 @@ textarea.notepad{min-height:224px;line-height:32px;padding:4px 12px;margin-top:6
 
 /* icon row + swipeable prayer box (like Rose Garden of Mary) */
 .pr-row{display:flex;gap:3px;justify-content:space-between;margin:10px 0 10px}
-.pr-ic{flex:1 1 0;min-width:0;aspect-ratio:1;max-width:46px;padding:3px;border:none;background:none;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent;color:var(--bud-edge);position:relative}
+.pr-ic{flex:1 1 0;min-width:0;aspect-ratio:1;max-width:44px;padding:2px;border:none;background:none;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent;position:relative}
 .pr-ic svg{display:block;width:100%;height:100%;overflow:visible}
-.pr-ic svg *{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s,fill .35s}
-.pr-ic svg .f{fill:transparent}
-.pr-ic.on{color:var(--dawn)}
-.pr-ic.on svg .f{fill:var(--dawn-soft)}
+.pr-ic .hp-o,.pr-ic .hp-i{fill:transparent;stroke:var(--bud-edge);stroke-width:1.6;transition:fill .35s,stroke .35s}
+.pr-ic .hp-c{fill:none;stroke:var(--bud-edge);stroke-width:1.6;stroke-linecap:round}
+.pr-ic.cur{background:var(--deep-soft)}
+.pr-ic.cur .hp-o,.pr-ic.cur .hp-i,.pr-ic.cur .hp-c{stroke:var(--deep)}
+.pr-ic.on .hp-o{fill:var(--dawn);stroke:var(--dawn-deep)}
+.pr-ic.on .hp-i{fill:var(--dawn-light);stroke:var(--dawn-deep)}
+.pr-ic.on .hp-c{stroke:var(--dawn-deep)}
+.pr-ic.gold .hp-o{fill:var(--gold);stroke:var(--dawn-light);stroke-width:3}
+.pr-ic.gold .hp-i{fill:#e8cc84;stroke:var(--dawn-light);stroke-width:2.6}
+.pr-ic.gold .hp-c{stroke:var(--dawn-light)}
 .pr-ic.on svg{filter:drop-shadow(0 0 3px var(--glow))}
-.pr-ic.cur{color:var(--deep);background:var(--deep-soft)}
-.pr-ic.gold{color:var(--gold-text)}
-.pr-ic.gold svg .f{fill:var(--gold-soft)}
-.pr-ic.gold svg{filter:drop-shadow(0 0 3px var(--glow))}
 .pr-ic.pop svg{animation:prpop .45s cubic-bezier(.2,.9,.25,1.3)}
 @keyframes prpop{0%{transform:scale(.7)}100%{transform:scale(1)}}
 .next-prayer{touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--deep-soft);border-radius:12px;padding:10px 14px 12px;margin:0 0 14px}
@@ -584,14 +586,15 @@ const SCRIPTURE=[
 
 /* One icon for each part of the morning prayers, in order. */
 const PR_ICONS={
-  cross:`<circle class="f" cx="12" cy="12" r="10"/><path d="M12 5.5v13M7.5 10h9"/>`,
-  book:`<path class="f" d="M12 6.5C9.8 5 6.6 4.6 3.5 5.2v12.6c3.1-.6 6.3-.2 8.5 1.3 2.2-1.5 5.4-1.9 8.5-1.3V5.2c-3.1-.6-6.3-.2-8.5 1.3z"/><path d="M12 6.5v12.6"/>`,
-  rings:`<circle class="f" cx="9" cy="13.5" r="5.5"/><circle cx="15" cy="13.5" r="5.5"/><path d="M13.4 4.6 15 3l1.6 1.6L15 6.2z"/>`,
-  heart:`<path class="f" d="M12 20s-7.5-4.6-7.5-10.1A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.3C19.5 15.4 12 20 12 20z"/><path d="M12 11.2v4.6M9.7 13.5h4.6"/>`,
-  hands:`<path class="f" d="M12 3c-1.4 0-2.5 2.6-2.5 6v5.6L6.8 17.7V21h10.4v-3.3l-2.7-3.1V9c0-3.4-1.1-6-2.5-6z"/><path d="M12 4.2v11.2M6.8 18h10.4M9.5 10.2c-1.3.5-2 1.6-2 2.9M14.5 10.2c1.3.5 2 1.6 2 2.9"/>`,
-  rose:`<path class="f" d="M12 4.2c3.7 0 6.3 2.5 6.3 5.8 0 3.4-2.8 5.9-6.3 5.9S5.7 13.4 5.7 10c0-3.3 2.6-5.8 6.3-5.8z"/><path d="M12 7.3c1.6 0 2.7 1.1 2.7 2.6s-1.2 2.6-2.7 2.6-2.4-1-2.4-2.3 1-2 2.1-2M12 15.9V21M12 18.6c-1.4-.2-2.6-1-3.2-2.2 1.4-.1 2.6.6 3.2 2.2zM12 19.6c1.4-.3 2.5-1.2 3-2.4-1.4 0-2.5.8-3 2.4z"/>`,
-  trinity:`<path class="f" d="M12 5 19.5 18h-15z"/><path d="M12 1.5v1.6M4.2 4.6l1.1 1.1M19.8 4.6l-1.1 1.1M2 11.6h1.6M20.4 11.6H22"/><circle cx="12" cy="13.3" r="1.6"/>`,
-  family:`<path class="f" d="M4 11 12 4l8 7v9H4z"/><path d="M12 8v4.5M10 10h4"/><path d="M9.6 20v-3.6a2.4 2.4 0 0 1 4.8 0V20"/>`
+  /* Sign of the Cross, open book, Our Father, rose, Glory Be and the three hearts are the same drawings as Rose Garden of Mary */
+  cross:`<circle class="hp-i" r="23"/><path class="hp-o" d="M-3.5,-17 h7 v10 h10 v7 h-10 v18 h-7 v-18 h-10 v-7 h10z"/>`,
+  book:`<path class="hp-o" d="M0,-12 C-6,-17 -16,-18 -23,-15 V15 C-16,12 -6,13 0,18Z"/><path class="hp-o" d="M0,-12 C6,-17 16,-18 23,-15 V15 C16,12 6,13 0,18Z"/><path class="hp-c" d="M-17,-6 C-12,-8 -7,-8 -4,-6 M-17,1 C-12,-1 -7,-1 -4,1 M4,-6 C7,-8 12,-8 17,-6 M4,1 C7,-1 12,-1 17,1"/>`,
+  rings:`<path class="hp-o" fill-rule="evenodd" d="M-8,-16 a13,13 0 1,1 0,26 a13,13 0 1,1 0,-26z M-8,-10 a7,7 0 1,0 0,14 a7,7 0 1,0 0,-14z"/><path class="hp-o" fill-rule="evenodd" d="M8,-10 a13,13 0 1,1 0,26 a13,13 0 1,1 0,-26z M8,-4 a7,7 0 1,0 0,14 a7,7 0 1,0 0,-14z"/><path class="hp-i" d="M8,-12 l-4,-5 l4,-5 l4,5z"/>`,
+  heart:`<path class="hp-o" d="M0,20 C-21,5 -21,-12 -9,-12 C-4,-12 -1,-9 0,-6 C1,-9 4,-12 9,-12 C21,-12 21,5 0,20Z"/><path class="hp-i" transform="translate(0,2) scale(.45)" d="M0,20 C-21,5 -21,-12 -9,-12 C-4,-12 -1,-9 0,-6 C1,-9 4,-12 9,-12 C21,-12 21,5 0,20Z"/>`,
+  hands:`<circle class="hp-i" r="24"/><g transform="scale(.7) translate(0,2)"><path class="hp-o" d="M1,-24 C5,-23 7,-18 8,-11 L10.5,3 C11.2,7 12.5,9.5 15,11.5 L9.5,18.5 L1,12 Z"/><path class="hp-o" d="M-1,-24 C-5,-23 -7,-18 -8,-11 L-10.5,3 C-11.2,7 -12.5,9.5 -15,11.5 L-9.5,18.5 L-1,12 Z"/><path class="hp-i" d="M9.5,18.5 L15,11.5 L21,16 L15.5,23 Z"/><path class="hp-i" d="M-9.5,18.5 L-15,11.5 L-21,16 L-15.5,23 Z"/></g>`,
+  rose:(()=>{let o="",n="";for(let k=0;k<5;k++)o+=`<ellipse class="hp-o" cx="0" cy="-11" rx="11" ry="13" transform="rotate(${k*72})"/>`;for(let k=0;k<5;k++)n+=`<ellipse class="hp-i" cx="0" cy="-6" rx="6.5" ry="8.5" transform="rotate(${k*72+36})"/>`;return o+n+`<path class="hp-c" d="M0,-3 C4,-3 4,3 0,3 C-5,3 -5,-5 1,-6 C7,-6 8,4 1,7"/>`})(),
+  trinity:`<path class="hp-o" d="M-4,-23 h8 v10 h11 v8 h-11 v28 h-8 v-28 h-11 v-8 h11z"/>`,
+  family:[[0,-11],[-12,9],[12,9]].map(([x,y])=>`<path class="hp-o" vector-effect="non-scaling-stroke" transform="translate(${x},${y}) scale(.6)" d="M0,20 C-21,5 -21,-12 -9,-12 C-4,-12 -1,-9 0,-6 C1,-9 4,-12 9,-12 C21,-12 21,5 0,20Z"/>`).join("")
 };
 const PR_STEPS=[
   {id:"sign",   icon:"cross",  title:"Sign of the Cross"},
@@ -605,7 +608,7 @@ const PR_STEPS=[
 ];
 const PR_N=PR_STEPS.length;
 
-const APP_VERSION="3";
+const APP_VERSION="4";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="onmyknees-data", THEME_KEY="onmyknees-theme", PIN_KEY="onmyknees-pin";
 const $=id=>document.getElementById(id);
@@ -986,7 +989,7 @@ function drawPrayers(){
 // c = how many prayers are said (0..8); the box shows the one you're on
 function drawSteps(pop){
   const k=prayCtx.k,c=stepCount(k),all=c>=PR_N;
-  $("prRow").innerHTML=PR_STEPS.map((st,i)=>`<button type="button" class="pr-ic${all?" on gold":i<c?" on":i===c?" cur":""}${pop===i?" pop":""}" data-i="${i}" aria-label="${esc(st.title)}${i<c?", said":""}" title="${esc(st.title)}"><svg viewBox="0 0 24 24" aria-hidden="true">${PR_ICONS[st.icon]}</svg></button>`).join("");
+  $("prRow").innerHTML=PR_STEPS.map((st,i)=>`<button type="button" class="pr-ic${all?" on gold":i<c?" on":i===c?" cur":""}${pop===i?" pop":""}" data-i="${i}" aria-label="${esc(st.title)}${i<c?", said":""}" title="${esc(st.title)}"><svg viewBox="-26 -26 52 52" aria-hidden="true">${PR_ICONS[st.icon]}</svg></button>`).join("");
   const box=$("nextPrayer");box.classList.toggle("all-done",all);
   if(all){box.innerHTML=`<span class="np-label">All prayers said <span class="np-hint">Swipe → to go back</span></span><div class="prayer"><p class="ln">Every part of this morning’s prayers is prayed. ${state.days[k]?"Thanks be to God.":"Tap “Amen” below to count this morning."}</p></div><div class="np-nav"><button type="button" data-step="-1">‹ Back</button></div>`;return}
   const st=PR_STEPS[c],b=stepBody(c);
