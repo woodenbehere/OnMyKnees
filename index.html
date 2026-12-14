@@ -426,7 +426,7 @@ summary .st-t{min-width:0}
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v6</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=On%20My%20Knees" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v7</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=On%20My%20Knees" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -609,7 +609,7 @@ const PR_STEPS=[
 ];
 const PR_N=PR_STEPS.length;
 
-const APP_VERSION="6";
+const APP_VERSION="7";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="onmyknees-data", THEME_KEY="onmyknees-theme", PIN_KEY="onmyknees-pin";
 const $=id=>document.getElementById(id);
@@ -1047,12 +1047,12 @@ function padStep(dir){   // controller: same as a swipe; at the end, the finish 
   const c=stepCount(k);if(dir>0&&c>=PR_N){const f=$("finishBtn");if(f&&!f.disabled)f.click();return}
   setStep(c+dir,true)}
 /* Game controller (PlayStation DualSense over Bluetooth, or any standard pad): ✕ = Amen, on to the next prayer
-   (just like a swipe left), and once every prayer is said it presses the finish button. D-pad → also goes on, D-pad ← goes back one.
+   (just like a swipe left), and once every prayer is said it presses the finish button. D-pad → also goes on; ○ (Circle) or D-pad ← goes back one.
    Works only while the prayers are open with nothing on top of them, and never while typing in a box.
    ✕ also closes an achievement card. Browsers only see a controller after its first button press. */
 (()=>{
   if(!navigator.getGamepads)return;
-  const NEXT=[0,15],BACK=[14],WIN=250,now=()=>performance.now();
+  const NEXT=[0,15],BACK=[1,14],WIN=250,now=()=>performance.now();
   let padAt=0,keyAt=0,raf=0;const prev={};
   // Some phones also turn controller buttons into Enter or arrow keys; count one press once.
   addEventListener("keydown",e=>{if(!/^(Enter| |ArrowLeft|ArrowRight)$/.test(e.key))return;
