@@ -313,6 +313,7 @@ textarea.notepad{min-height:224px;line-height:32px;padding:4px 12px;margin-top:6
 .np-nav button{border:1px solid var(--line);background:var(--paper);border-radius:18px;min-height:40px;padding:0 14px;font-family:var(--f-ui);font-size:14px;font-weight:500;color:var(--deep)}
 .np-nav button:disabled{opacity:.35;cursor:default}
 .np-nav .np-amen{background:var(--deep);border-color:var(--deep);color:var(--paper)}
+#prayOverlay > .sheet{height:92%}   /* fixed height so the jump lines up near the end too */
 /* ---------- On My Knees ---------- */
 .dawn-box{position:relative;margin:-4px -6px 0;border-radius:14px;overflow:hidden}
 .dawn{display:block;width:100%;height:auto;max-height:40vh}
@@ -608,7 +609,7 @@ const PR_STEPS=[
 ];
 const PR_N=PR_STEPS.length;
 
-const APP_VERSION="4";
+const APP_VERSION="5";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="onmyknees-data", THEME_KEY="onmyknees-theme", PIN_KEY="onmyknees-pin";
 const $=id=>document.getElementById(id);
@@ -982,7 +983,7 @@ function drawPrayers(){
   $("prayTitle").textContent="Morning Prayers";applyBible();
   let h=`<div class="day-info"><b>${k===t?"This morning":esc(fmtLong(fromDk(k)))}</b>${k===t?esc(fmtLong(fromDk(k))):"Praying for a past morning"}</div>`;
   h+=`<div class="pr-row" id="prRow" role="group" aria-label="Morning prayers"></div><div class="next-prayer" id="nextPrayer" aria-live="polite"></div>`;
-  h+=`<div id="doneSlot" style="margin-top:6px">${doneBox()}</div>`;
+  h+=`<div id="doneSlot" style="margin-top:6px">${doneBox()}</div><div id="praySpacer" aria-hidden="true"></div>`;
   $("prayBody").innerHTML=h;
   drawSteps();bindDone();
 }
@@ -1045,7 +1046,24 @@ function redrawKeepingPlace(){
   if($("prayOverlay").hidden)return;
   const sh=$("prayOverlay").querySelector(".sheet"),y=sh.scrollTop;drawPrayers();sh.scrollTop=y;
 }
-function openPrayers(k){prayCtx={k};show("prayOverlay");drawPrayers();$("prayOverlay").querySelector(".sheet").scrollTop=0}
+function openPrayers(k){prayCtx={k};show("prayOverlay");drawPrayers();$("prayOverlay").querySelector(".sheet").scrollTop=0;resumePlace()}
+/* Pick up where you left off: progress is saved on every tap and swipe (today only).
+   In progress → jump to the icon row and next-prayer box, just under the header.
+   All said but not finished → jump to the Finish button. Not started or finished → stay at the top. */
+function resumePlace(){
+  const k=prayCtx.k,c=stepCount(k);
+  if(state.days[k]||c<=0)return;
+  const target=c>=PR_N?$("doneBox"):$("prRow");if(!target)return;
+  requestAnimationFrame(()=>{
+    const sh=$("prayOverlay").querySelector(".sheet"),head=sh.querySelector(".sheet-head").offsetHeight,sp=$("praySpacer");
+    const top=Math.max(0,sh.scrollTop+target.getBoundingClientRect().top-sh.getBoundingClientRect().top-head-4);
+    const padB=parseFloat(getComputedStyle(sh).paddingBottom)||0;
+    for(let i=0;i<3;i++){   // room at the end so the target can reach the top (measured from where the spacer starts, since scrollHeight never drops below the sheet's height)
+      const end=sh.scrollTop+sp.getBoundingClientRect().top-sh.getBoundingClientRect().top+padB;
+      sp.style.height=Math.max(0,Math.ceil(top+sh.clientHeight-end))+"px"}
+    sh.scrollTop=top;
+  });
+}
 $("prayClose").onclick=()=>hide("prayOverlay");
 const FS_STEPS=[0.85,1,1.15,1.3,1.5,1.75];
 let fsIdx=1;try{const v=parseInt(localStorage.getItem(LS_KEY+"-fs"),10);if(v>=0&&v<FS_STEPS.length)fsIdx=v}catch(e){}
