@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f3a64">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="On My Knees">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>*{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>On My Knees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap">
+<style>
+/*@@CSS@@*/</style>
+</head>
+<body class="locked">
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">A Morning Prayer for My Marriage</div>
+      <h1>On My Knees</h1>
+    </div>
+    <div class="head-btns">
+      <button class="theme-btn install-btn" id="installBtn" hidden aria-label="Install this app on your home screen">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><span>Install</span>
+      </button>
+      <button class="theme-btn lock-btn" id="lockNowBtn" aria-label="Lock the page" title="Lock">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <button class="theme-btn" id="themeBtn" aria-label="Change light or dark mode">Auto</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <div class="col">
+      <section class="card" id="todayCard" aria-live="polite"></section>
+      <section class="card" id="resolCard"></section>
+      <div class="note" id="dailyNote" hidden></div>
+      <section class="card" id="statsCard">
+        <h2>Your Mornings</h2>
+        <div class="stats" id="stats"></div>
+      </section>
+    </div>
+    <div class="col">
+      <section class="card" id="calCard"></section>
+      <section class="card" id="pastCard">
+        <h2>Recent Resolutions</h2>
+        <ul class="r-list resol-list" id="pastList" style="margin:0"></ul>
+      </section>
+      <section class="card" id="badgeCard">
+        <div class="intent-row"><h2>Achievements</h2><span class="meta" id="badgeCount"></span></div>
+        <div class="badges" id="badges"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="sync">Your history is saved on this phone.
+    <div style="display:flex;flex-wrap:wrap;column-gap:16px;justify-content:center;margin-top:4px">
+      <button class="link-btn" id="exportBtn">Save a backup</button>
+      <button class="link-btn" id="importBtn">Restore a backup</button>
+      <button class="link-btn" id="changePinBtn">Change PIN</button>
+      <button class="link-btn" id="clearHistBtn" style="color:var(--dawn)">Clear history</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div></div>
+
+  <footer class="site-foot">
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v@@VERSION@@</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=On%20My%20Knees" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+  </footer>
+</div>
+
+<div class="lock" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card">
+    <svg class="lock-medal" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1f3a64"/><circle cx="32" cy="40" r="15" fill="#f3c15a"/><rect x="0" y="40" width="64" height="24" fill="#1b2740"/><path d="M0,46 Q32,36 64,46 V64 H0Z" fill="#13203a"/><rect x="29.6" y="16" width="4.8" height="27" rx="1" fill="#fbf6ea"/><rect x="23" y="22.5" width="18" height="4.6" rx="1" fill="#fbf6ea"/></svg>
+    <h2 id="lockTitle">Enter your PIN</h2>
+    <p class="noscript-note" id="noJsNote">This preview can’t run the app. On an iPhone, open it from a web address in Safari instead of from Files, Messages or Mail.</p>
+    <p class="lock-msg" id="lockMsg" aria-live="polite"></p>
+    <div class="dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="keypad" id="keypad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button class="ghost" id="lockCancel" style="visibility:hidden">Cancel</button><button data-k="0">0</button><button class="ghost" data-k="del" aria-label="Delete last digit">⌫</button>
+    </div>
+    <div class="lock-foot" id="lockFoot"><button class="link-btn" id="forgotBtn" hidden>Forgot PIN?</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="prayOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="prayTitle">
+    <div class="sheet-head"><div class="head-left"><h3 id="prayTitle">Morning Prayers</h3></div><div class="head-right"><div class="bible-btn" id="bibleBtn" role="group" aria-label="Bible for the Scripture reading"><button data-b="dr" aria-pressed="true" aria-label="Douay-Rheims">DR</button><button data-b="web" aria-pressed="false" aria-label="World English Bible">WEB</button></div><div class="fs-ctl" role="group" aria-label="Text size"><button id="fsDown" aria-label="Smaller prayer text"><span class="fs-a">a</span></button><button id="fsUp" aria-label="Larger prayer text"><span class="fs-A">A</span></button></div><button class="close" id="prayClose" aria-label="Close prayers">×</button></div></div>
+    <div id="prayBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="markOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="markTitle">
+    <h3 id="markTitle">Mark today prayed</h3>
+    <p class="meta" id="markMeta" style="margin:6px 0 12px"></p>
+    <div class="row"><button class="btn" id="markCancel">Cancel</button><button class="btn gold" id="markGo">Mark prayed</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="confirmOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h3 id="confirmTitle">Are you sure?</h3>
+    <p id="confirmText" style="margin:8px 0 0"></p>
+    <div class="row"><button class="btn" id="confirmNo">Keep it</button><button class="btn rose" id="confirmYes">Unmark</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="calDayOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="calDayTitle">
+    <div class="sheet-head" style="top:0;padding-top:0"><div class="popup-day" id="calDayTitle">Today</div><button class="close" id="calDayClose" aria-label="Close">×</button></div>
+    <p class="meta" id="calDayMeta" style="margin:0"></p>
+    <div class="refl-preview" id="calDayResol" hidden><span class="label">Resolution</span><p id="calDayResolText"></p></div>
+    <div class="refl-preview" id="calDayRefl" hidden><span class="label"><svg width="13" height="13" viewBox="-8 -8 16 16" aria-hidden="true"><polygon class="refl-star" points="0.00,-7.50 1.88,-2.59 7.13,-2.32 3.04,0.99 4.41,6.07 0.00,3.20 -4.41,6.07 -3.04,0.99 -7.13,-2.32 -1.88,-2.59"/></svg> Your reflection</span><p id="calDayReflText"></p></div>
+    <div class="row"><button class="btn gold" id="calDayReflBtn">Add reflection</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="calDayPray">Open this day’s prayers</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="calDayAdd">I prayed this day</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="installOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <h3 id="installTitle">Add to your home screen</h3>
+    <p class="meta" style="margin:6px 0 14px">On My Knees works like an app once it’s on your home screen, even without a signal.</p>
+    <ol class="install-steps" id="installSteps"></ol>
+    <div class="row"><button class="btn primary" id="installDone">Got it</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="reflOverlay" hidden>
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="reflTitle">
+    <h3 id="reflTitle">Reflection</h3>
+    <p class="meta" id="reflMeta" style="margin:4px 0 12px"></p>
+    <label class="label" for="reflText">What stayed with you</label>
+    <textarea id="reflText" class="notepad" placeholder="A word of Scripture, something to say or do today, something to thank God for…"></textarea>
+    <div class="row"><button class="btn" id="reflCancel">Cancel</button><button class="btn primary" id="reflSave">Save reflection</button></div>
+    <div style="text-align:center;margin-top:6px"><button class="link-btn" id="reflDelete" style="color:var(--dawn)" hidden>Delete reflection</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="badgeOverlay" hidden style="align-items:center;z-index:130">
+  <div class="sheet dialog" role="dialog" aria-modal="true" aria-labelledby="badgeTitle" style="text-align:center;max-width:380px;border-radius:24px;margin:16px">
+    <div class="label" id="badgeEyebrow" style="color:var(--dawn)">Achievement</div>
+    <div class="badge-big" id="badgeBig"></div>
+    <h3 id="badgeTitle">First Morning</h3>
+    <p class="meta" id="badgeText" style="margin:6px 0 0;font-size:14px"></p>
+    <div class="row"><button class="btn primary" id="badgeOk">Thanks be to God</button></div>
+  </div>
+</div>
+
+<script>
+/*@@JS@@*/</script>
+</body></html>

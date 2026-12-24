@@ -1,0 +1,284 @@
+/* Layout: one centered column on a phone (two columns on a wide or unfolded screen).
+   The dawn scene sits at the top of the today card; prayers open in a sheet.
+   Colors: deep morning blue, dawn copper, and gold. */
+:root {
+  --bg: #f5f1ea; /* warm parchment */
+  --paper: #fffdf9;
+  --ink: #1f2330;
+  --muted: #636a78;
+  --line: #e2dbcf;
+  --deep: #1f3a64; /* morning blue */
+  --deep-soft: #e3eaf4;
+  --dawn: #b5582f; /* dawn copper, deep enough for text */
+  --dawn-deep: #8c3f1f;
+  --dawn-light: #eea47f;
+  --dawn-soft: #f8e2d4;
+  --glow: rgba(247, 183, 51, 0.5);
+  --bud: #ebe6dc;
+  --bud-edge: #aea797;
+  --gold: #c9a24a;
+  --gold-text: #94701c;
+  --gold-ink: #6f5418;
+  --gold-soft: #f4e9cb;
+  --shadow: 0 1px 2px rgba(31, 35, 48, 0.06), 0 8px 24px rgba(31, 35, 48, 0.07);
+  --note: #fbf0da;
+  --note-ink: #6a5520;
+  --sky1: #24365e;
+  --sky2: #8a6a8c;
+  --sky3: #f0b48a;
+  --hill: #1b2740;
+  --hill2: #2a3a5a;
+  --f-display: 'Cormorant Garamond', 'EB Garamond', Garamond, Georgia, serif;
+  --f-body: 'EB Garamond', Garamond, Georgia, 'Times New Roman', serif;
+  --f-ui: 'Jost', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0e1320;
+    --paper: #172031;
+    --ink: #e8ecf3;
+    --muted: #9ea7b8;
+    --line: #28334a;
+    --deep: #9fbbe6;
+    --deep-soft: #1f2c45;
+    --dawn: #ee9a72;
+    --dawn-deep: #c47450;
+    --dawn-light: #f5b99a;
+    --dawn-soft: #45291d;
+    --glow: rgba(255, 190, 80, 0.55);
+    --bud: #222b3d;
+    --bud-edge: #5a6479;
+    --gold: #d7b462;
+    --gold-text: #d7b462;
+    --gold-ink: #2b2008;
+    --gold-soft: #3a3018;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+    --note: #2c2614;
+    --note-ink: #e6d39c;
+    --sky1: #0d1630;
+    --sky2: #3b3560;
+    --sky3: #a76a5a;
+    --hill: #070b16;
+    --hill2: #111a2e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #0e1320;
+  --paper: #172031;
+  --ink: #e8ecf3;
+  --muted: #9ea7b8;
+  --line: #28334a;
+  --deep: #9fbbe6;
+  --deep-soft: #1f2c45;
+  --dawn: #ee9a72;
+  --dawn-deep: #c47450;
+  --dawn-light: #f5b99a;
+  --dawn-soft: #45291d;
+  --glow: rgba(255, 190, 80, 0.55);
+  --bud: #222b3d;
+  --bud-edge: #5a6479;
+  --gold: #d7b462;
+  --gold-text: #d7b462;
+  --gold-ink: #2b2008;
+  --gold-soft: #3a3018;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --note: #2c2614;
+  --note-ink: #e6d39c;
+  --sky1: #0d1630;
+  --sky2: #3b3560;
+  --sky3: #a76a5a;
+  --hill: #070b16;
+  --hill2: #111a2e;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+@media (min-width: 640px) {
+  .wrap {
+    max-width: 1040px;
+    padding-left: max(28px, env(safe-area-inset-left, 0px));
+    padding-right: max(28px, env(safe-area-inset-right, 0px));
+  }
+  .main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.eyebrow {
+  font-family: var(--f-ui);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dawn);
+  font-weight: 500;
+}
+h1 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(30px, 8vw, 42px);
+  line-height: 1.05;
+  margin: 4px 0 0;
+  text-wrap: balance;
+  color: var(--deep);
+}
+.theme-btn {
+  flex: none;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: var(--f-ui);
+  font-size: 13px;
+  padding: 0 14px;
+  color: var(--muted);
+}
+.install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--paper);
+  background: var(--deep);
+  border-color: var(--deep);
+  font-weight: 500;
+  padding: 0 14px;
+}
+.lock-btn {
+  padding: 0;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--deep);
+}
+.head-btns {
+  display: flex;
+  gap: 8px;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.card {
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card h2 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 25px;
+  margin: 0;
+  line-height: 1.15;
+}
+.label {
+  font-family: var(--f-ui);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+.intent-text {
+  font-family: var(--f-display);
+  font-size: 22px;
+  line-height: 1.3;
+  font-style: italic;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.intent-text.empty {
+  color: var(--muted);
+}
+.intent-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.meta {
+  font-family: var(--f-ui);
+  font-size: 13px;
+  color: var(--muted);
+}
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 96px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  padding: 10px 12px;
+}
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--deep);
+  font-family: var(--f-ui);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 2px;
+  min-height: 40px;
+}
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  align-items: center;
+}

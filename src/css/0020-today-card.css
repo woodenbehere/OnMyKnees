@@ -1,0 +1,65 @@
+/* today card */
+.today-set {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--deep);
+}
+.today-why {
+  font-style: italic;
+  color: var(--muted);
+  margin: 0;
+  font-size: 16px;
+}
+.count-text {
+  font-family: var(--f-ui);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.note {
+  background: var(--note);
+  color: var(--note-ink);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 16px;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.btn {
+  min-height: 54px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: var(--f-ui);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 14px;
+  line-height: 1.25;
+}
+.btn.primary {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--paper);
+}
+.btn.rose {
+  background: var(--dawn);
+  border-color: var(--dawn);
+  color: #fff;
+}
+.btn.gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+.sync {
+  font-family: var(--f-ui);
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}

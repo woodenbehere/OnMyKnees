@@ -1,0 +1,167 @@
+/* icon row + swipeable prayer box (like Rose Garden of Mary) */
+.pr-row {
+  display: flex;
+  gap: 3px;
+  justify-content: space-between;
+  margin: 10px 0 10px;
+}
+.pr-ic {
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 1;
+  max-width: 44px;
+  padding: 2px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+}
+.pr-ic svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pr-ic .hp-o,
+.pr-ic .hp-i {
+  fill: transparent;
+  stroke: var(--bud-edge);
+  stroke-width: 1.6;
+  transition:
+    fill 0.35s,
+    stroke 0.35s;
+}
+.pr-ic .hp-c {
+  fill: none;
+  stroke: var(--bud-edge);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.pr-ic.cur {
+  background: var(--deep-soft);
+}
+.pr-ic.cur .hp-o,
+.pr-ic.cur .hp-i,
+.pr-ic.cur .hp-c {
+  stroke: var(--deep);
+}
+.pr-ic.on .hp-o {
+  fill: var(--dawn);
+  stroke: var(--dawn-deep);
+}
+.pr-ic.on .hp-i {
+  fill: var(--dawn-light);
+  stroke: var(--dawn-deep);
+}
+.pr-ic.on .hp-c {
+  stroke: var(--dawn-deep);
+}
+.pr-ic.gold .hp-o {
+  fill: var(--gold);
+  stroke: var(--dawn-light);
+  stroke-width: 3;
+}
+.pr-ic.gold .hp-i {
+  fill: #e8cc84;
+  stroke: var(--dawn-light);
+  stroke-width: 2.6;
+}
+.pr-ic.gold .hp-c {
+  stroke: var(--dawn-light);
+}
+.pr-ic.on svg {
+  filter: drop-shadow(0 0 3px var(--glow));
+}
+.pr-ic.pop svg {
+  animation: prpop 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.3);
+}
+@keyframes prpop {
+  0% {
+    transform: scale(0.7);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.next-prayer {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--deep-soft);
+  border-radius: 12px;
+  padding: 10px 14px 12px;
+  margin: 0 0 14px;
+}
+.next-prayer.all-done {
+  background: var(--gold-soft);
+}
+.next-prayer .np-label {
+  display: block;
+  font-family: var(--f-ui);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--deep);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.next-prayer.all-done .np-label {
+  color: var(--gold-text);
+}
+.next-prayer .np-hint {
+  float: right;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--muted);
+}
+.next-prayer .np-of {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--muted);
+}
+.next-prayer .np-sub {
+  font-family: var(--f-ui);
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+.next-prayer .prayer {
+  padding: 0;
+  max-width: none;
+}
+.next-prayer .prayer p:last-child {
+  margin-bottom: 0;
+}
+.np-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+.np-nav button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 18px;
+  min-height: 40px;
+  padding: 0 14px;
+  font-family: var(--f-ui);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--deep);
+}
+.np-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.np-nav .np-amen {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--paper);
+}
+#prayOverlay > .sheet {
+  height: 92%;
+} /* fixed height so the jump lines up near the end too */

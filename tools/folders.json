@@ -1,0 +1,11 @@
+{
+  "data": "Words and lists: the prayers, the daily Bible passages, the “Today I will…” suggestions and the eight prayer steps with their icons",
+  "core": "Setup, saved data, dates, today’s passage, mornings prayed and streaks, and drawing the home screen",
+  "home": "The home screen’s cards: the dawn scene, today, “Today I will…”, gentle notes and numbers",
+  "calendar": "The month calendar, one day’s details, recent resolutions and marking a morning prayed",
+  "ui": "Shared pop-ups: the confirm box, overlays, the toast and the celebration",
+  "reflections": "The reflections notepad",
+  "achievements": "The achievements, when each is earned, and their medals",
+  "prayers": "The prayer sheet: icon row, next-prayer box, swiping, game controller, finishing and resuming",
+  "app": "Around the app: theme, backup, install, PIN lock and start-up"
+}

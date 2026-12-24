@@ -1,0 +1,25 @@
+/* prayer text size, set by the a / A buttons */
+#prayBody {
+  --ps: 1;
+}
+#prayBody .prayer {
+  font-size: calc(18.5px * var(--ps));
+}
+#prayBody .prayer .rub {
+  font-size: calc(13px * var(--ps));
+}
+#prayBody .prayer h4 {
+  font-size: calc(12px * var(--ps));
+}
+#prayBody > details > summary {
+  font-size: calc(21px * var(--ps));
+}
+#prayBody details.myst > summary {
+  font-size: calc(18.5px * var(--ps));
+}
+#prayBody .verses {
+  font-size: calc(17px * var(--ps));
+}
+#prayBody .pray-intent p {
+  font-size: calc(19px * var(--ps));
+}
