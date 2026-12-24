@@ -1,0 +1,29 @@
+/* The finish box under the prayers */
+.done-box {
+  margin: 8px 0 14px;
+  background: var(--gold-soft);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.done-box p {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 21px;
+  color: var(--gold-ink);
+}
+:root[data-theme='dark'] .done-box p {
+  color: var(--gold);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .done-box p {
+    color: var(--gold);
+  }
+}
+.done-box .btn {
+  min-height: 46px;
+}

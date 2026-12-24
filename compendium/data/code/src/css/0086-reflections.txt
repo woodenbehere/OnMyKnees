@@ -1,0 +1,45 @@
+/* Reflection stars, previews and the lined notepad */
+.refl-star {
+  fill: var(--gold);
+  stroke: var(--gold-ink);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.refl-preview {
+  margin-top: 12px;
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 10px 14px;
+  max-height: 180px;
+  overflow: auto;
+}
+.refl-preview .label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.refl-preview p {
+  margin: 4px 0 0;
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+textarea.notepad {
+  min-height: 224px;
+  line-height: 32px;
+  padding: 4px 12px;
+  margin-top: 6px;
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    var(--line) 31px,
+    var(--line) 32px
+  );
+  background-position: 0 4px;
+  background-attachment: local;
+}

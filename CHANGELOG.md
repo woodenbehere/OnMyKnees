@@ -2,6 +2,12 @@
 
 Newest first. Each version matches the footer and the cache name in sw.js.
 
+## v12 — 2026-12-24
+
+- The **Code Compendium** (`compendium/`): every line of the app explained, in 7 parts and 18 chapters (including one on the game controller), with 12 live examples you can edit and run, screenshots with made-up sample history beside the code, search, and a review list of 11 problems found while writing it (listed, not yet fixed). It installs as its own app, with a CC seal on the sunrise and cross.
+- The app's service worker leaves the compendium to its own service worker.
+- Two stylesheets split where they held more than their name said (overlays, PIN lock); the built app is unchanged apart from the version.
+
 ## v11 — 2026-12-24
 
 - The code is now laid out for VS Code: `src/` holds one file per feature, the prayer texts, suggestions and Bible passages sit in `src/js/data/`, and `index.html` is built from them (minified). Nothing changes in the app itself: the built script and styles are identical to v9's.

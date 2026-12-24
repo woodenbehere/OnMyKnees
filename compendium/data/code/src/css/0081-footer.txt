@@ -1,0 +1,15 @@
+/* The footer: credits, version, donate and email */
+.site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px 5px;
+  text-align: center;
+  font-family: var(--f-ui);
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--muted);
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}

@@ -1,0 +1,16 @@
+/* The toast: a short message at the bottom */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--f-ui);
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 99px;
+  z-index: 150;
+  max-width: calc(100% - 32px);
+  text-align: center;
+}

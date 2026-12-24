@@ -1,0 +1,190 @@
+{
+ "390-dark-0-pin": {
+  "caption": "The PIN screen, first visit: create a 4-digit PIN (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-1-home": {
+  "caption": "Home on a first visit: the dawn waiting at the horizon, nothing prayed yet (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-2-prayers-start": {
+  "caption": "The prayer sheet opens on the Sign of the Cross: the icon row and the next-prayer box (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-3-prayers-today-i-will": {
+  "caption": "Step 4: “Today I will…” with the eight suggestions in the box; three icons said (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-4-prayers-resumed": {
+  "caption": "Reopened after four steps: the icons sit 4 px under the header, on the Our Father (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-5-prayers-all-said": {
+  "caption": "All eight said: the row turns gold, and the finish button is next (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-6-achievement": {
+  "caption": "The first achievement, just earned, with the sparks (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-7-calendar-day": {
+  "caption": "Today’s pop-up from the calendar, after praying (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-8-reflection": {
+  "caption": "The reflections notepad (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-9-home-sample-history": {
+  "caption": "Home with six weeks of sample history: streak, calendar, recent resolutions, medals (iPhone, dark)",
+  "files": []
+ },
+ "390-light-0-pin": {
+  "caption": "The PIN screen, first visit: create a 4-digit PIN (iPhone, light)",
+  "files": [
+   "app/0930",
+   "app/0940",
+   "0080-pin-lock.css"
+  ]
+ },
+ "390-light-1-home": {
+  "caption": "Home on a first visit: the dawn waiting at the horizon, nothing prayed yet (iPhone, light)",
+  "files": [
+   "home/0200",
+   "home/0210",
+   "core/0650",
+   "0010-base",
+   "0020-today",
+   "0120-on-my-knees.css"
+  ]
+ },
+ "390-light-2-prayers-start": {
+  "caption": "The prayer sheet opens on the Sign of the Cross: the icon row and the next-prayer box (iPhone, light)",
+  "files": [
+   "prayers/0700",
+   "prayers/0760",
+   "0110-icon-row",
+   "0066-sheet-header",
+   "0150-prayers.css"
+  ]
+ },
+ "390-light-3-prayers-today-i-will": {
+  "caption": "Step 4: “Today I will…” with the eight suggestions in the box; three icons said (iPhone, light)",
+  "files": [
+   "prayers/0700",
+   "prayers/0720",
+   "home/0210",
+   "0084-resolution-chips.css",
+   "0110-icon-row"
+  ]
+ },
+ "390-light-4-prayers-resumed": {
+  "caption": "Reopened after four steps: the icons sit 4 px under the header, on the Our Father (iPhone, light)",
+  "files": [
+   "prayers/0750",
+   "prayers/0730",
+   "prayers/0740"
+  ]
+ },
+ "390-light-5-prayers-all-said": {
+  "caption": "All eight said: the row turns gold, and the finish button is next (iPhone, light)",
+  "files": [
+   "prayers/0710",
+   "0064-finish-box.css",
+   "0110-icon-row"
+  ]
+ },
+ "390-light-6-achievement": {
+  "caption": "The first achievement, just earned, with the sparks (iPhone, light)",
+  "files": [
+   "achievements",
+   "0050-achievements.css",
+   "0160-medals.css",
+   "0170-celebration.css",
+   "ui/0800"
+  ]
+ },
+ "390-light-7-calendar-day": {
+  "caption": "Today’s pop-up from the calendar, after praying (iPhone, light)",
+  "files": [
+   "calendar/0310",
+   "calendar/0330",
+   "ui/0400",
+   "0063-dialogs"
+  ]
+ },
+ "390-light-8-reflection": {
+  "caption": "The reflections notepad (iPhone, light)",
+  "files": [
+   "reflections",
+   "0086-reflections.css"
+  ]
+ },
+ "390-light-9-home-sample-history": {
+  "caption": "Home with six weeks of sample history: streak, calendar, recent resolutions, medals (iPhone, light)",
+  "files": [
+   "home/0220",
+   "calendar/0300",
+   "calendar/0320",
+   "0030-stats.css",
+   "0040-calendar.css",
+   "0130-calendar-marks.css",
+   "0140-resolution.css"
+  ]
+ },
+ "884-light-0-pin": {
+  "caption": "The PIN screen, first visit: create a 4-digit PIN (unfolded, light)",
+  "files": []
+ },
+ "884-light-1-home": {
+  "caption": "Home on a first visit: the dawn waiting at the horizon, nothing prayed yet (unfolded, light)",
+  "files": [
+   "home/0200",
+   "home/0210",
+   "core/0650",
+   "0010-base",
+   "0020-today",
+   "0120-on-my-knees.css"
+  ]
+ },
+ "884-light-2-prayers-start": {
+  "caption": "The prayer sheet opens on the Sign of the Cross: the icon row and the next-prayer box (unfolded, light)",
+  "files": []
+ },
+ "884-light-3-prayers-today-i-will": {
+  "caption": "Step 4: “Today I will…” with the eight suggestions in the box; three icons said (unfolded, light)",
+  "files": []
+ },
+ "884-light-4-prayers-resumed": {
+  "caption": "Reopened after four steps: the icons sit 4 px under the header, on the Our Father (unfolded, light)",
+  "files": []
+ },
+ "884-light-5-prayers-all-said": {
+  "caption": "All eight said: the row turns gold, and the finish button is next (unfolded, light)",
+  "files": []
+ },
+ "884-light-6-achievement": {
+  "caption": "The first achievement, just earned, with the sparks (unfolded, light)",
+  "files": []
+ },
+ "884-light-7-calendar-day": {
+  "caption": "Today’s pop-up from the calendar, after praying (unfolded, light)",
+  "files": []
+ },
+ "884-light-8-reflection": {
+  "caption": "The reflections notepad (unfolded, light)",
+  "files": []
+ },
+ "884-light-9-home-sample-history": {
+  "caption": "Home with six weeks of sample history: streak, calendar, recent resolutions, medals (unfolded, light)",
+  "files": [
+   "home/0220",
+   "calendar/0300",
+   "calendar/0320",
+   "0030-stats.css",
+   "0040-calendar.css",
+   "0130-calendar-marks.css",
+   "0140-resolution.css"
+  ]
+ }
+}

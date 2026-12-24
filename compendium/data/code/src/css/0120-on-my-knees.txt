@@ -1,0 +1,81 @@
+/* ---------- On My Knees ---------- */
+.dawn-box {
+  position: relative;
+  margin: -4px -6px 0;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.dawn {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 40vh;
+}
+.dawn .sun {
+  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+.dawn .rays {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: opacity 1.2s;
+}
+.dawn.risen .rays {
+  animation: raysp 6s ease-in-out infinite;
+}
+@keyframes raysp {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+.dawn-cap {
+  text-align: center;
+  font-family: var(--f-ui);
+  font-size: 13px;
+  color: var(--muted);
+  margin: -2px 0 0;
+  min-height: 20px;
+}
+.today-set {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--deep);
+}
+.today-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-ui);
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 30px;
+}
+.today-status svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.today-status.done {
+  color: var(--gold-text);
+}
+.medal text,
+.cal-d,
+.badge-big text,
+.stat b {
+  font-variant-numeric: lining-nums;
+}
+@media (max-width: 380px) {
+  header {
+    flex-wrap: wrap;
+  }
+  header h1 {
+    white-space: nowrap;
+    font-size: 30px;
+  }
+}

@@ -1,0 +1,33 @@
+/* celebration: soft sparks of morning light */
+.spark {
+  position: fixed;
+  top: -20px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f7c45a;
+  box-shadow: 0 0 10px 3px rgba(247, 183, 51, 0.55);
+  z-index: 140;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+.spark.v {
+  background: #9fbbe6;
+  box-shadow: 0 0 10px 3px rgba(120, 160, 220, 0.45);
+}
+.spark.r {
+  background: #eea47f;
+  box-shadow: 0 0 10px 3px rgba(220, 140, 100, 0.45);
+}
+@keyframes fall {
+  to {
+    transform: translate(var(--dx), 110vh) rotate(var(--rot));
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,44 @@
+/* Collapsible prayer sections (details / summary): no longer used since v2's icon row */
+details {
+  border-top: 1px solid var(--line);
+}
+details:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  cursor: pointer;
+  font-family: var(--f-display);
+  font-size: 21px;
+  font-weight: 600;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary .n {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  border: 1px solid var(--gold);
+  color: var(--gold-ink);
+  background: var(--gold);
+  font-family: var(--f-ui);
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+}
+summary::after {
+  content: '+';
+  margin-left: auto;
+  font-family: var(--f-ui);
+  font-size: 22px;
+  color: var(--muted);
+}
+details[open] > summary::after {
+  content: '–';
+}

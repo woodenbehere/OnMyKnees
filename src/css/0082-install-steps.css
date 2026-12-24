@@ -1,0 +1,37 @@
+/* The numbered steps in the install pop-up */
+.install-steps {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  counter-reset: st;
+}
+.install-steps li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 17px;
+  line-height: 1.5;
+  counter-increment: st;
+}
+.install-steps li::before {
+  content: counter(st);
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-family: var(--f-ui);
+  font-size: 13px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+}
+.install-steps svg {
+  vertical-align: -3px;
+  color: var(--deep);
+}

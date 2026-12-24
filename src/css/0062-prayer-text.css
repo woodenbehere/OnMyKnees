@@ -1,0 +1,30 @@
+/* Prayer text inside the sheet */
+.prayer {
+  font-size: 18.5px;
+  line-height: 1.7;
+  max-width: 62ch;
+  padding: 0 2px 18px;
+}
+.prayer p {
+  margin: 0 0 0.8em;
+}
+.prayer .rub {
+  font-family: var(--f-ui);
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  line-height: 1.55;
+}
+.prayer ol {
+  padding-left: 22px;
+  margin: 0 0 0.8em;
+}
+.prayer h4 {
+  font-family: var(--f-ui);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--deep);
+  margin: 14px 0 4px;
+  font-weight: 600;
+}

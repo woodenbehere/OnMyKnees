@@ -1,0 +1,171 @@
+{
+ "parts": [
+  {
+   "id": "start",
+   "title": "Start here",
+   "icon": "📖",
+   "blurb": "What the app does, how the code is laid out, how it's built, and how to read this book.",
+   "items": [
+    {
+     "chapter": "welcome"
+    },
+    {
+     "chapter": "the-app"
+    },
+    {
+     "chapter": "code-layout"
+    },
+    {
+     "chapter": "build-and-tools"
+    },
+    {
+     "chapter": "javascript-primer"
+    },
+    {
+     "folder": "project"
+    }
+   ]
+  },
+  {
+   "id": "foundations",
+   "title": "Foundations",
+   "icon": "🧱",
+   "blurb": "The saved data, how a day is counted, and how the home screen is drawn.",
+   "items": [
+    {
+     "chapter": "saved-data"
+    },
+    {
+     "chapter": "days-and-dates"
+    },
+    {
+     "chapter": "drawing-the-screen"
+    },
+    {
+     "folder": "core"
+    }
+   ]
+  },
+  {
+   "id": "words",
+   "title": "The words",
+   "icon": "📜",
+   "blurb": "The prayers, the 27 daily Scripture passages, and the eight steps of the morning prayer.",
+   "items": [
+    {
+     "chapter": "prayers-and-scripture"
+    },
+    {
+     "folder": "data"
+    }
+   ]
+  },
+  {
+   "id": "praying",
+   "title": "Praying",
+   "icon": "🙏",
+   "blurb": "The prayer sheet: the icon row, the next-prayer box, swiping, picking up where you left off, the game controller, and finishing.",
+   "items": [
+    {
+     "chapter": "the-morning-prayer"
+    },
+    {
+     "chapter": "swipe-and-resume"
+    },
+    {
+     "chapter": "game-controller"
+    },
+    {
+     "folder": "prayers"
+    }
+   ]
+  },
+  {
+   "id": "tracking",
+   "title": "Tracking",
+   "icon": "🌅",
+   "blurb": "The dawn that rises when you've prayed, “Today I will…”, streaks and the calendar, reflections and the 23 achievements.",
+   "items": [
+    {
+     "chapter": "the-today-card"
+    },
+    {
+     "chapter": "streaks-and-calendar"
+    },
+    {
+     "chapter": "achievements"
+    },
+    {
+     "folder": "home"
+    },
+    {
+     "folder": "calendar"
+    },
+    {
+     "folder": "reflections"
+    },
+    {
+     "folder": "achievements"
+    }
+   ]
+  },
+  {
+   "id": "around",
+   "title": "Around the app",
+   "icon": "🔒",
+   "blurb": "Pop-ups, the PIN lock, backups, installing and working offline.",
+   "items": [
+    {
+     "chapter": "pin-backup-offline"
+    },
+    {
+     "folder": "ui"
+    },
+    {
+     "folder": "app"
+    }
+   ]
+  },
+  {
+   "id": "look",
+   "title": "The look",
+   "icon": "🎨",
+   "blurb": "Morning blue, dawn copper and gold, light and dark, one column or two, and every stylesheet.",
+   "items": [
+    {
+     "chapter": "styles-and-themes"
+    },
+    {
+     "folder": "css"
+    }
+   ]
+  }
+ ],
+ "appendix": [
+  {
+   "route": "examples",
+   "title": "Live examples",
+   "icon": "🧪"
+  },
+  {
+   "route": "issues",
+   "title": "Optimizations & corrections",
+   "icon": "🛠️"
+  },
+  {
+   "route": "index",
+   "title": "Index of every function",
+   "icon": "🔤"
+  },
+  {
+   "route": "gallery",
+   "title": "Screenshot gallery",
+   "icon": "🖼️"
+  },
+  {
+   "route": "status",
+   "title": "What's explained so far",
+   "icon": "✅"
+  }
+ ]
+}

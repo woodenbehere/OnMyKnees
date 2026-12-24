@@ -1,6 +1,6 @@
 // On My Knees service worker: works offline after the first visit.
 // Bump VERSION whenever you replace index.html so phones pick up the update.
-const VERSION = "onmyknees-v11";
+const VERSION = "onmyknees-v12";
 const CORE = ["./", "index.html", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"];
 
@@ -15,6 +15,8 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  // The Code Compendium next door (compendium/) has its own service worker: leave its requests alone.
+  if (url.href.startsWith(new URL("compendium/", self.registration.scope).href)) return;
   // The page itself: try the network first so updates show up, fall back to the saved copy offline.
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put("index.html", copy)); return r; })

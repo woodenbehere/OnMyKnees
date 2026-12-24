@@ -1,0 +1,30 @@
+/* calendar */
+.cal-d.p1 {
+  background: var(--deep);
+  color: var(--paper);
+}
+.cal-d.early {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+.cal-d.today {
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 4px var(--dawn);
+}
+:root[data-theme='dark'] .cal-d.p1 {
+  color: #172031;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .cal-d.p1 {
+    color: #172031;
+  }
+}
+.chip {
+  background: var(--deep-soft);
+  color: var(--deep);
+}
+.chip.done {
+  background: var(--gold);
+  color: var(--gold-ink);
+}

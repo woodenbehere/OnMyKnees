@@ -1,0 +1,140 @@
+/* The prayer sheet's header: DR | WEB, a | A, and how it wraps on narrow screens */
+.head-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.bible-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 3px;
+  background: var(--bg);
+}
+.bible-btn button {
+  border: none;
+  background: none;
+  font-family: var(--f-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 9px;
+  min-width: 40px;
+  min-height: 34px;
+  border-radius: 99px;
+  color: var(--muted);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.bible-btn button[aria-pressed='true'] {
+  background: var(--deep);
+  color: var(--paper);
+}
+@media (max-width: 560px) {
+  .sheet-head {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .sheet-head .head-left {
+    flex: 1 1 100%;
+    padding-right: 52px;
+  }
+  .sheet-head .head-right {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .sheet-head .head-right .close {
+    position: absolute;
+    top: 6px;
+    right: 0;
+  }
+}
+@media (max-width: 380px) {
+  .head-right .bible-btn button {
+    padding: 4px 8px;
+    min-width: 36px;
+  }
+  .head-right .fs-ctl button {
+    width: 34px;
+  }
+}
+@media (max-width: 560px) {
+  #prayTitle {
+    font-size: 24px;
+    white-space: nowrap;
+  }
+  .sheet-head .head-left {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+}
+@media (max-width: 400px) {
+  #prayTitle {
+    font-size: 21px;
+  }
+  .sheet-head .lang-btn span {
+    padding: 6px 9px;
+  }
+}
+@media (max-width: 350px) {
+  #prayTitle {
+    font-size: 19px;
+  }
+  .sheet-head .head-left {
+    padding-right: 48px;
+  }
+  .sheet-head .lang-btn span {
+    padding: 6px 7px;
+    letter-spacing: 0.02em;
+  }
+}
+.fs-ctl {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--bg);
+  padding: 3px;
+  gap: 2px;
+}
+.fs-ctl button {
+  width: 38px;
+  height: 36px;
+  border: none;
+  border-radius: 99px;
+  background: none;
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-weight: 600;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+.fs-ctl button:active {
+  background: var(--deep-soft);
+}
+.fs-ctl button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.fs-a {
+  font-size: 16px;
+}
+.fs-A {
+  font-size: 24px;
+}

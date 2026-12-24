@@ -1,0 +1,25 @@
+/* The “Today I will…” suggestion chips */
+.pick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.pick-chips button {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 8px 12px;
+  font-family: var(--f-body);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.3;
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.pick-chips button.sel {
+  border-color: var(--deep);
+  background: var(--deep-soft);
+}

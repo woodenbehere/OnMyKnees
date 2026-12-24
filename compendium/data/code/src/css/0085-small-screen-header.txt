@@ -1,0 +1,29 @@
+/* Narrow phones: the install, lock and theme buttons, and the numbers */
+@media (max-width: 430px) {
+  .install-btn span {
+    display: none;
+  }
+  .install-btn {
+    padding: 0;
+    width: 44px;
+    justify-content: center;
+  }
+}
+@media (max-width: 360px) {
+  .head-btns {
+    gap: 6px;
+  }
+  .head-btns .theme-btn {
+    min-width: 40px;
+    height: 40px;
+  }
+  .head-btns .lock-btn {
+    width: 40px;
+  }
+  .stats {
+    gap: 6px;
+  }
+  .stat b {
+    font-size: 26px;
+  }
+}

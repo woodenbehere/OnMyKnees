@@ -6,6 +6,8 @@ Use it: https://woodenbehere.github.io/OnMyKnees/
 
 Jacoby / Parden Web Apps 2026
 
+**Code Compendium:** https://woodenbehere.github.io/OnMyKnees/compendium/ explains every line of the code, with live examples you can edit and run, and a list of problems found while writing it. It installs as its own app (the sunrise and cross with a CC seal).
+
 ## Working on the code
 
 The app is one page, `index.html`, but that file is **built** from the sources in `src/`. Edit `src/`, never `index.html`.
@@ -25,6 +27,8 @@ src/
   js/app/                  theme, backup, install, PIN lock, start-up
 tools/                     build, code map, version bump, smoke test
 CODEMAP.md                 every file and every function, with links (generated)
+compendium/                the Code Compendium app (built; its data is generated)
+docs/compendium/           the compendium's chapters and explanations (written by hand)
 ```
 
 The script files all run in one shared scope, in the order of their numbers, exactly as if they were one script. So a function in `home/` can call one in `prayers/` with no imports. Numbers go up in tens, so a new file can slot in between two others.
@@ -57,7 +61,8 @@ Open the folder and accept the recommended extensions (Prettier and ESLint). The
 1. Edit `src/`.
 2. `node tools/version.mjs` (bumps `sw.js` and rebuilds).
 3. `node tools/codemap.mjs`, `npx eslint src/js`, `node tools/smoke.mjs`, and look at the screenshots in `smoke-out/`.
-4. Add a section to `CHANGELOG.md`, commit and push. GitHub runs the same checks on every push.
+4. Update the compendium: `node tools/compendium.mjs --status` lists explanations to review; see CLAUDE.md.
+5. Add a section to `CHANGELOG.md`, commit and push. GitHub runs the same checks on every push.
 
 ### Where to change things
 
