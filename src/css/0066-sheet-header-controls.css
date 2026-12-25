@@ -87,9 +87,6 @@
   #prayTitle {
     font-size: 21px;
   }
-  .sheet-head .lang-btn span {
-    padding: 6px 9px;
-  }
 }
 @media (max-width: 350px) {
   #prayTitle {
@@ -97,10 +94,6 @@
   }
   .sheet-head .head-left {
     padding-right: 48px;
-  }
-  .sheet-head .lang-btn span {
-    padding: 6px 7px;
-    letter-spacing: 0.02em;
   }
 }
 .fs-ctl {

@@ -69,7 +69,7 @@ The finish button is always there, so a morning can be counted without tapping t
 
 ## Unmarking
 
-Once a day is counted, the sheet won't let the steps change (a tap or a swipe back says "Unmark the day to change its prayers"). **Unmark this day** asks first, then [[unmarkDay]] deletes the day, clears its progress ([[clearSecGold]]) so it starts again from the Sign of the Cross with no gold, and redraws everything.
+Once a day is counted, the sheet won't let the steps change (a tap or a swipe back says "Unmark the day to change its prayers"). **Unmark this day** asks first, then [[unmarkDay]] deletes the day, clears its progress ([[clearSteps]]) so it starts again from the Sign of the Cross with no gold, and redraws everything.
 
 ## A past morning
 

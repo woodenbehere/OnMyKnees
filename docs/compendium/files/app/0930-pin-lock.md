@@ -39,15 +39,9 @@ The PIN screen's state: **`lockMode`** (`enter`, `create`, `confirm`, `change`, 
 **`bad(msg)`**: a wrong entry. Shake the dots (taking the class off and reading `offsetWidth` restarts the animation even if it just played), clear them, and show the message in red.
 
 @@ clearAll
-**`clearAll()`**: empties everything. A fresh history, closing the "Today I will…" editor, back to this month, and today's progress reset; then save and redraw.
+**`clearAll()`**: empties everything. A fresh history, closing the "Today I will…" editor, back to this month, and today's progress reset and saved ([[saveSteps]]); then save and redraw.
 
-**This is where the known bug is.** `saveSec()` was the function that saved the progress when the prayers were in sections; v2 replaced it with [[stepState]] and removed it, but this call was missed. When `clearAll()` runs it stops with an error at that line: the history in memory is already empty, but [[save]] and [[render]] never run. So:
-
-- **Clear history** with a PIN: the PIN screen stays up, still saying "Clear all history?". Nothing is deleted from storage; reopening the app shows everything. But if you tap **Cancel** and then do anything that saves, the empty history in memory is written over the real one.
-- **Forgot PIN? → Erase and start over**: storage is cleared first, but the screen then stays on "Enter your PIN" with no PIN set. Reloading the page gets you to "Create a 4-digit PIN".
-- **Clear history** in the blank copy without a PIN: the confirm box closes and nothing appears to happen.
-
-The line has a comment so the linter accepts it; the fix (one line) is on the [review list](#/issues).
+Until v13 this called `saveSec()`, a function removed in v2, so it stopped with an error at that line: the PIN screen stayed up after **Clear history**, and **Forgot PIN? → Erase** was left on "Enter your PIN" with no PIN. Now both finish, and the smoke test clears the history and checks every number is back to 0.
 
 @@ submitPin
 **`submitPin()`** runs once four digits are in:

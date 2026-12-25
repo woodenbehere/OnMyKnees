@@ -74,7 +74,7 @@ function drawSteps(pop) {
       redrawKeepingPlace();
     };
 }
-function setStep(n, viaSwipe) {
+function setStep(n) {
   const k = prayCtx.k,
     old = stepCount(k);
   n = Math.max(0, Math.min(PR_N, n));

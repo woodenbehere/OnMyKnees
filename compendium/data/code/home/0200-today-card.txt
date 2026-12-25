@@ -10,6 +10,8 @@ const checkSvg = () =>
    The dawn: a cross on a hill with the sun behind it. Before you pray
    the sun waits at the horizon; once you have prayed, it has risen.
    ===================================================================== */
+// the day whose sun should be seen rising: set when today is counted, cleared once it has risen
+let sunToRise = null;
 function dawnSvg(risen) {
   const rays = Array.from({ length: 14 }, (_, i) => {
     const a = ((-180 + (i * 180) / 13) * Math.PI) / 180,
@@ -55,7 +57,7 @@ function drawToday() {
   const hasRefl = !!(state.reflections[t] && state.reflections[t].text);
   c.innerHTML = `<span class="label">Today · ${esc(fmtLong(now))}</span>
     <p class="today-set">${esc(sc.theme)}</p><p class="today-why">Today’s Scripture: ${esc(sc.ref)}</p>
-    <div class="dawn-box">${dawnSvg(!!day)}</div><p class="dawn-cap">${day ? 'Go in peace, and love her well today.' : 'Kneel, make the Sign of the Cross, and begin.'}</p>
+    <div class="dawn-box">${dawnSvg(!!day && sunToRise !== t)}</div><p class="dawn-cap">${day ? 'Go in peace, and love her well today.' : 'Kneel, make the Sign of the Cross, and begin.'}</p>
     ${status}<div class="actions"><button class="btn primary" id="prayBtn">Pray this morning’s prayers</button>${day ? `<button class="btn" id="unmarkBtn">Unmark today</button>` : `<button class="btn gold" id="markBtn">Mark today prayed</button>`}</div>
     <div class="link-row"><button class="link-btn" id="todayReflBtn">${hasRefl ? 'View today’s reflection' : 'Write a reflection'}</button><button class="link-btn" id="todayDayBtn">See today</button></div>`;
   $('prayBtn').onclick = () => openPrayers(t);
@@ -73,4 +75,24 @@ function drawToday() {
       );
   $('todayReflBtn').onclick = () => openRefl({ k: t });
   $('todayDayBtn').onclick = () => openCalDay(t);
+  riseSun();
+}
+/* The sunrise you can see: a morning just counted is drawn with the sun still waiting, then raised one frame later,
+   so the 1.4 s transition plays. If the prayers or a medal still cover the home screen, it waits for them to close. */
+function riseSun() {
+  const t = todayK();
+  if (sunToRise !== t || !state.days[t]) return;
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      const svg = document.querySelector('#todayCard .dawn');
+      if (sunToRise !== t || !svg) return;
+      if ([...document.querySelectorAll('.overlay')].some(o => !o.hidden) || !$('lockScreen').hidden) return; // not in view yet
+      sunToRise = null;
+      svg.classList.add('risen');
+      svg.querySelector('.sun').style.transform = 'translateY(0px)';
+      svg.querySelector('.rays').setAttribute('opacity', '0.85');
+      svg.querySelectorAll('circle[fill="#fff"]').forEach(s => s.setAttribute('opacity', '0'));
+      svg.setAttribute('aria-label', 'The sun has risen behind the cross');
+    })
+  );
 }

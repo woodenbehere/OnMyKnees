@@ -16,7 +16,7 @@ There are 23 achievements ([[BADGES]]), each a gold medal with a small drawing. 
 | 10, 50, 100, 365 Mornings | That many mornings in all |
 | A Full Week | Every morning from a Sunday to the Saturday after |
 | A Full Month | Every morning of one calendar month |
-| Before Sunrise | A morning finished in the app before 7 AM, on the day itself |
+| Before 7 AM | A morning finished in the app before 7 AM, on the day itself |
 | Four Sundays | Four Sundays in a row |
 | First Resolution; 30 Resolutions | A "Today I will…" on 1, or 30, different days |
 | First Reflection; 10 Reflections | Reflections on 1, or 10, days |
@@ -24,7 +24,7 @@ There are 23 achievements ([[BADGES]]), each a gold medal with a small drawing. 
 | The Holy Family | Praying on the Feast of the Holy Family |
 | Husband of Mary | Praying on the Solemnity of St. Joseph |
 
-*Before Sunrise* is a fixed 7 AM, whatever the real sunrise is where you are.
+*Before 7 AM* was called *Before Sunrise* until v13, but the rule has always been a fixed 7 AM, which is before sunrise in winter and well after it in summer, so the name now says what it means.
 
 ## Worked out, not collected
 
@@ -51,22 +51,19 @@ So unmarking a day that completed a streak takes the streak medal back; restorin
 
 **The Holy Family** is kept on the Sunday after Christmas (between December 26 and 31); when Christmas itself is a Sunday there is no such Sunday, and it falls on Friday, December 30. [[holyFamilyK]] checks the 26th to the 31st for a Sunday, and returns the 30th if there isn't one.
 
-**St. Joseph** is March 19. When that's a Sunday of Lent, the solemnity moves to Monday the 20th, and the app accepts either day. In years when March 19 falls in Holy Week the solemnity moves to the Saturday before Palm Sunday instead; the app doesn't follow that, so on those rare years only March 19 or 20 earns the medal (see the [review list](#/issues)).
+**St. Joseph** is March 19, which always earns the medal. When the solemnity moves, the day it moves to earns it too ([[josephKs]]): on a Sunday of Lent it's kept on Monday the 20th; in Holy Week (March 19 on or after Palm Sunday) it moves to the Saturday before Palm Sunday, as in 2008 (March 15) and 2035 (March 17). Holy Week depends on Easter, which [[easterK]] works out with the Gregorian computus.
 
 ```try
 id: feasts
 title: The two feast days, year by year
 kind: rules
-show: holyFamilyK
-ideas: Change the years shown: edit `2026` and `16` | See a year when Christmas is a Sunday (2022, 2033): the Holy Family falls on Friday the 30th
+show: holyFamilyK, easterK, josephKs
+ideas: Start from 2008, the year St. Joseph moved to March 15: change `2026` to `2008` in both places | See a year when Christmas is a Sunday (2022, 2033): the Holy Family falls on Friday the 30th | Stop accepting March 19 when the feast moves: in `josephKs`, drop `j, ` from both moved cases
 ---
-const day = k => fromDk(k).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+const day = k => fromDk(k).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 const rows = [];
-for (let y = 2026; y < 2026 + 16; y++) {
-  const j = `${y}-03-19`, sunday = fromDk(j).getDay() === 0;
-  rows.push([y, day(holyFamilyK(y)), day(j) + (sunday ? ' or Monday the 20th' : '')]);
-}
-table(rows, ['Year', 'The Holy Family', 'St. Joseph earns on']);
+for (let y = 2026; y < 2026 + 16; y++) rows.push([y, day(easterK(y)), day(holyFamilyK(y)), josephKs(y).map(day).join(' or ')]);
+table(rows, ['Year', 'Easter', 'The Holy Family', 'St. Joseph earns on']);
 ```
 
 ## Drawing the medals

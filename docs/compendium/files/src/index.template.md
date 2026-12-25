@@ -10,7 +10,7 @@ The page every screen is drawn into. The build ([[tools/build.mjs]]) puts the st
 The body starts with the class `locked`, so pop-ups stay hidden until the PIN screen has decided.
 
 @@ "<div class="wrap">"
-**The home screen**: the header (eyebrow, title, Install, 🔒, theme), then two columns: the today card, "Today I will…", the gentle note and *Your Mornings*; the calendar, *Recent Resolutions* and *Achievements*. Most cards are empty here and filled by their draw functions ([[drawing-the-screen]]).
+**The home screen**: the header (eyebrow, title, Install, 🔒, theme), the backup reminder (hidden until [[drawBackupNote]] has something to say), then two columns: the today card, "Today I will…", the gentle note and *Your Mornings*; the calendar, *Recent Resolutions* and *Achievements*. Most cards are empty here and filled by their draw functions ([[drawing-the-screen]]).
 
 @@ "<div class="sync">"
 The line under the cards (**Save a backup**, **Restore a backup**, **Change PIN**, **Clear history**, and the hidden file picker), and the footer with the credits, the version, **Donate** (Venmo) and the email link.

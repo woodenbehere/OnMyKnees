@@ -1,0 +1,13 @@
+/* The backup reminder under the header */
+.backup-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0 0 20px;
+}
+.backup-note .backup-acts {
+  display: flex;
+  gap: 14px;
+}

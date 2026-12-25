@@ -12,7 +12,7 @@ function padStep(dir) {
     if (f && !f.disabled) f.click();
     return;
   }
-  setStep(c + dir, true);
+  setStep(c + dir);
 }
 /* Game controller (PlayStation DualSense over Bluetooth, or any standard pad): ✕ = Amen, on to the next prayer
    (just like a swipe left), and once every prayer is said it presses the finish button. D-pad → also goes on; ○ (Circle) or D-pad ← goes back one.

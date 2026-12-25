@@ -60,16 +60,7 @@
   font-weight: 700;
   text-anchor: middle;
 }
-.medal .m-rose {
-  fill: #b8324f;
-  stroke: #86203a;
-  stroke-width: 0.8;
-}
-.medal .m-rosei {
-  fill: #e57f93;
-  stroke: #86203a;
-  stroke-width: 0.6;
-}
+
 .medal .m-leaf {
   fill: #5f7f5e;
 }
@@ -88,11 +79,7 @@
 .medal.locked .m-inks {
   stroke: var(--bud-edge);
 }
-.medal.locked .m-rose,
-.medal.locked .m-rosei {
-  fill: var(--bud);
-  stroke: var(--bud-edge);
-}
+
 .medal .m-lock {
   fill: var(--muted);
 }
@@ -120,64 +107,6 @@
   }
 }
 
-.hist-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-.hist-item {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  padding: 14px 2px;
-  border-top: 1px solid var(--line);
-}
-.hist-item:last-child {
-  border-bottom: 1px solid var(--line);
-}
-.hist-body {
-  flex: 1;
-  min-width: 0;
-}
-.hist-intent {
-  font-family: var(--f-display);
-  font-size: 19px;
-  font-style: italic;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-  margin: 0;
-}
-.bar {
-  height: 6px;
-  border-radius: 3px;
-  background: var(--bud);
-  overflow: hidden;
-  margin: 6px 0 2px;
-}
-.bar i {
-  display: block;
-  height: 100%;
-  background: var(--dawn);
-  border-radius: 3px;
-}
-.chip {
-  display: inline-block;
-  font-family: var(--f-ui);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 2px 8px;
-  border-radius: 99px;
-  background: var(--deep-soft);
-  color: var(--deep);
-  margin-right: 6px;
-}
-.chip.done {
-  background: var(--dawn);
-  color: #fff;
-}
 .empty-hist {
   color: var(--muted);
   font-style: italic;

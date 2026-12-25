@@ -57,8 +57,11 @@ At each of the six width-and-theme combinations, the smoke test:
 4. connects a **pretend game controller** and presses ✕ (forward) and ○ (back), checking the count each time;
 5. swipes left on the prayer box;
 6. closes and reopens the prayers, and checks the icon row is 4 px under the header (picking up where you left off);
-7. finishes the morning, checks it's counted and that the first achievement appears;
+7. finishes the morning, checks it's counted and that the first achievement appears, and watches the sunrise (below);
 8. opens a calendar day and the reflections notepad;
-9. loads six weeks of made-up sample history and photographs the home screen.
+9. loads six weeks of made-up sample history and photographs the home screen;
+10. checks the backup reminder shows and **Later** hides it; that restoring a backup asks first and Escape keeps the history; and that **Clear history** with the PIN empties everything.
+
+Step 7 also watches the sun: it must wait behind the achievement card, then be partway up 0.35 s after the card is closed, and fully risen after the 1.4 s transition.
 
 Any script error, at any step, fails the test. The screenshots from it are the ones in this book.

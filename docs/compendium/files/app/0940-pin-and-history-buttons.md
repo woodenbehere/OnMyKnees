@@ -22,7 +22,7 @@ See [[pin-backup-offline]].
 **Change PIN** (or **Set a PIN**): the PIN screen in `change` or `create` mode.
 
 @@ "$('forgotBtn').onclick = () => {"
-**Forgot PIN?** replaces the PIN screen's footer with an explanation (a forgotten PIN can't be recovered; erase and restore a backup) and two choices. **Keep trying** puts the footer back. **Erase and start over** removes the PIN and the history from storage, then [[clearAll]], puts the footer back and asks for a new PIN. It also removes `onmyknees-data-sec`, a key from before v2; today's progress is under `-step`, which [[clearAll]] would reset. (This path stops partway because of the bug in [[clearAll]].)
+**Forgot PIN?** replaces the PIN screen's footer with an explanation (a forgotten PIN can't be recovered; erase and restore a backup) and two choices. **Keep trying** puts the footer back. **Erase and start over** removes the PIN, the history and today's progress (`-step`) from storage, then [[clearAll]], puts the footer back and asks for a new PIN: "Create a 4-digit PIN".
 
 @@ resetFoot
 **`resetFoot()`**: put the footer's **Forgot PIN?** link back, and wire it again.

@@ -22,11 +22,9 @@
     deferred = null;
     toast('Installed. Look for the sunrise and cross on your home screen.');
   });
+  // only where installing is really possible: Safari's Add to Home Screen on an iPhone or iPad, or a browser that
+  // has offered its own install prompt (beforeinstallprompt, above)
   if (isIOS) btn.hidden = false;
-  else
-    setTimeout(() => {
-      btn.hidden = false;
-    }, 2500);
   function guide() {
     const steps = isIOS
       ? [

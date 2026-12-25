@@ -189,8 +189,15 @@ for (const width of [344, 390, 884])
     await step('first achievement', async () => {
       if (await pg.evaluate(() => $('badgeOverlay').hidden)) throw new Error('no achievement card');
       await shot('6-achievement');
-      await pg.keyboard.press('Escape');
-      await pg.waitForTimeout(200);
+      const sunY = () =>
+        pg.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('#todayCard .sun')).transform).f);
+      if ((await sunY()) < 30) throw new Error('the sun rose behind the achievement card instead of waiting');
+      await pg.keyboard.press('Escape'); // closes the card and the prayers: now the sunrise can be seen
+      await pg.waitForTimeout(350);
+      const mid = await sunY();
+      if (!(mid > 0.5 && mid < 37.5)) throw new Error(`the sun is not rising (offset ${mid} px after 0.35 s)`);
+      await pg.waitForTimeout(1500);
+      if ((await sunY()) > 0.5) throw new Error('the sun did not finish rising');
       await pg.keyboard.press('Escape');
       await pg.evaluate(() => document.querySelectorAll('.spark').forEach(e => e.remove())); // the sparks fall for up to 7.5 s
       await pg.waitForTimeout(2600); // let the toast fade before the next shots
@@ -245,6 +252,53 @@ for (const width of [344, 390, 884])
       if ((await pg.evaluate(() => streaks().longest)) < 3) throw new Error('sample history did not load');
     });
     await shot('9-home-sample-history', true);
+    await step('the backup reminder', async () => {
+      if (await pg.evaluate(() => $('backupNote').hidden))
+        throw new Error('no backup reminder with six weeks of history');
+      await tap('#backupLater');
+      await pg.waitForTimeout(100);
+      if (!(await pg.evaluate(() => $('backupNote').hidden))) throw new Error('“Later” did not put the reminder off');
+    });
+    await step('restoring a backup asks first', async () => {
+      await pg.evaluate(() => {
+        const dt = new DataTransfer();
+        dt.items.add(
+          new File(
+            [
+              JSON.stringify({
+                v: 1,
+                days: { [todayK()]: { at: new Date().toISOString(), src: 'mark', bible: '', noon: false } },
+              }),
+            ],
+            'b.json'
+          )
+        );
+        $('importFile').files = dt.files;
+        $('importFile').dispatchEvent(new Event('change'));
+      });
+      await pg.waitForTimeout(300);
+      if (await pg.evaluate(() => $('confirmOverlay').hidden)) throw new Error('restore did not ask first');
+      if (!(await pg.evaluate(() => /1 morning/.test($('confirmText').textContent))))
+        throw new Error('restore question does not say what the backup holds');
+      await pg.keyboard.press('Escape'); // Escape on the confirm box is “Keep it”
+      await pg.waitForTimeout(150);
+      if ((await pg.evaluate(() => Object.keys(state.days).length)) < 20)
+        throw new Error('the history was replaced although the restore was cancelled');
+    });
+    await step('clear history with the PIN', async () => {
+      await tap('#clearHistBtn');
+      await pg.waitForTimeout(150);
+      for (const d of '1234') await tap(`#keypad [data-k="${d}"]`);
+      await pg.waitForTimeout(400);
+      const r = await pg.evaluate(() => ({
+        locked: !$('lockScreen').hidden,
+        mem: Object.keys(state.days).length,
+        saved: Object.keys(JSON.parse(localStorage.getItem(LS_KEY)).days).length,
+        stat: $('stats').querySelector('b').textContent,
+      }));
+      if (r.locked || r.mem || r.saved || r.stat !== '0')
+        throw new Error('clearing history did not finish: ' + JSON.stringify(r));
+    });
     await ctx.close();
     n++;
   }

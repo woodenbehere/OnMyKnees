@@ -45,7 +45,7 @@ Tapping a day opens its pop-up ([[drawCalDay]]): the date ("Today, Dec 24" or "M
 
 ## Marking a morning prayed
 
-For mornings prayed without the app (from memory, from a printed card), **Mark today prayed** or **I prayed this day** asks once ([[openMark]]) and then counts the day with `src: 'mark'`. A past day is stamped at noon of that day. Marked mornings count for streaks, totals and nearly every achievement; *Before Sunrise* and *Both Bibles* need a morning finished in the app.
+For mornings prayed without the app (from memory, from a printed card), **Mark today prayed** or **I prayed this day** asks once ([[openMark]]) and then counts the day with `src: 'mark'`. A past day is stamped at noon of that day. Marked mornings count for streaks, totals and nearly every achievement; *Before 7 AM* and *Both Bibles* need a morning finished in the app.
 
 ## Recent Resolutions
 

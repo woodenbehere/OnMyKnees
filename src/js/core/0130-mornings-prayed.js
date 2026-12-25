@@ -33,6 +33,7 @@ function addDay(k, o) {
     noon = true;
   }
   state.days[k] = { at, src: o.src || 'mark', bible: o.bible || '', noon };
+  if (k === t) sunToRise = t; // let the sun be seen rising on the today card
   save();
   render();
   evalBadges(true);
@@ -40,7 +41,7 @@ function addDay(k, o) {
 // unmarking a day (button, calendar or finish box) resets that day's prayers: no gold
 function unmarkDay(k) {
   delete state.days[k];
-  clearSecGold(k);
+  clearSteps(k);
   save();
   render();
   evalBadges(false);

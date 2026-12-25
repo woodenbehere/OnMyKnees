@@ -36,7 +36,7 @@
   "files": []
  },
  "390-dark-9-home-sample-history": {
-  "caption": "Home with six weeks of sample history: streak, calendar, recent resolutions, medals (iPhone, dark)",
+  "caption": "Home with six weeks of sample history: the backup reminder, streak, calendar, recent resolutions, medals (iPhone, dark)",
   "files": []
  },
  "390-light-0-pin": {
@@ -121,15 +121,16 @@
   ]
  },
  "390-light-9-home-sample-history": {
-  "caption": "Home with six weeks of sample history: streak, calendar, recent resolutions, medals (iPhone, light)",
+  "caption": "Home with six weeks of sample history: the backup reminder, streak, calendar, recent resolutions, medals (iPhone, light)",
   "files": [
    "home/0220",
    "calendar/0300",
    "calendar/0320",
    "0030-stats.css",
    "0040-calendar.css",
-   "0130-calendar-marks.css",
-   "0140-resolution.css"
+   "0140-resolution.css",
+   "app/0915",
+   "0025-backup-note.css"
   ]
  },
  "884-light-0-pin": {
@@ -176,14 +177,13 @@
   "files": []
  },
  "884-light-9-home-sample-history": {
-  "caption": "Home with six weeks of sample history: streak, calendar, recent resolutions, medals (unfolded, light)",
+  "caption": "Home with six weeks of sample history: the backup reminder, streak, calendar, recent resolutions, medals (unfolded, light)",
   "files": [
    "home/0220",
    "calendar/0300",
    "calendar/0320",
    "0030-stats.css",
    "0040-calendar.css",
-   "0130-calendar-marks.css",
    "0140-resolution.css"
   ]
  }

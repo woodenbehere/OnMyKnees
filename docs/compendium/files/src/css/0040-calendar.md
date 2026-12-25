@@ -11,7 +11,7 @@ See [[streaks-and-calendar]].
 **The grid**: seven columns; the weekday letters; and the days, square buttons with rounded corners.
 
 @@ ".cal-d.p1 {"
-The day states from the app these styles came from: pale copper for prayed (`p1`), solid copper for `p2` (unused here), a blue ring for today. [[src/css/0130-calendar-marks.css]], later in the order, overrides prayed and today with this app's colours. Future days are faded; the reflection star sits in the top right corner.
+**The day states**: prayed days filled **morning blue** with paper-coloured numbers (`p1`), and today ringed in **dawn copper** with a paper gap (two box-shadows). Future days are faded; the reflection star sits in the top right corner. (Until v13 this file coloured them pale copper and blue, and a later file overrode both; the two are now one.)
 
 @@ ".cal-legend {"
-**The legend** under the grid, and dark-mode text colours for prayed days.
+**The legend** under the grid, and dark-mode text for prayed days (dark on the light blue), in both forms of dark.

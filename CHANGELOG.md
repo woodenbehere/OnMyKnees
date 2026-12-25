@@ -2,6 +2,22 @@
 
 Newest first. Each version matches the footer and the cache name in sw.js.
 
+## v13 — 2026-12-25
+
+Every item on the compendium's review list, fixed:
+
+- **Clear history and "Forgot PIN? → Erase" finish again.** Both stopped partway since v2 (a removed function was still called); clearing now empties everything, and erasing ends on "Create a 4-digit PIN".
+- **Restoring a backup asks first**, saying how many mornings, resolutions and reflections are in the file and on the phone. No question when the phone has no history yet.
+- **A gentle backup reminder** under the header once there's a week of mornings, and 30 days after each backup; **Later** quiets it for a week.
+- **The sun rises** on the today card when you finish, once the prayers and any new medal are closed (the 1.4 s transition never played before).
+- **St. Joseph in Holy Week**: when March 19 falls in Holy Week, the Saturday before Palm Sunday also earns *Husband of Mary* (Easter is worked out by the Gregorian computus).
+- **"Before Sunrise" is now "Before 7 AM"**, which is what it always meant; earned medals keep their dates.
+- **Escape or a tap outside the confirm box** means "Keep it", so a calendar day you were unmarking comes back.
+- **The Install button** only shows on an iPhone or where the browser offers to install.
+- **Achievements are saved only when they change**, not on every start-up.
+- **Tidier code**: about 55 unused style rules and four stylesheets removed (screenshots identical before and after), the calendar's colours in one file, and the progress helpers renamed from the old sections era.
+- The smoke test now also checks the sunrise, the backup reminder, the restore question and clearing history.
+
 ## v12 — 2026-12-24
 
 - The **Code Compendium** (`compendium/`): every line of the app explained, in 7 parts and 18 chapters (including one on the game controller), with 12 live examples you can edit and run, screenshots with made-up sample history beside the code, search, and a review list of 11 problems found while writing it (listed, not yet fixed). It installs as its own app, with a CC seal on the sunrise and cross.

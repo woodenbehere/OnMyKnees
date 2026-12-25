@@ -23,7 +23,6 @@ Buttons use the page's type; a keyboard focus ring in morning blue for anyone na
 **The header**: the eyebrow ("A Morning Prayer for My Marriage" in small spaced capitals, copper), the title in Cormorant Garamond (30 to 42 px, growing with the screen), and the round buttons on the right: Install (filled blue), 🔒 and the theme.
 
 @@ ".card {"
-**Cards**: paper on parchment, rounded, with a soft shadow; their headings; small uppercase labels ("TODAY · THURSDAY, DECEMBER 24").
+**Cards**: paper on parchment, rounded, with a soft shadow; their headings; small uppercase labels ("TODAY · THURSDAY, DECEMBER 24"). Then shared pieces: the row that puts a label and links on one line, small grey `meta` text, text boxes, and link-style buttons.
 
-@@ ".intent-text {"
-Shared pieces: `.intent-text` (nothing uses it; left from another app), the row that puts a label and links on one line, small grey `meta` text, text boxes, and link-style buttons.
+

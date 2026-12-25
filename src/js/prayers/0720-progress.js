@@ -1,31 +1,32 @@
 /* Today’s progress through the prayers, and taps */
 /* How far you are in each day's prayers (kept for today only). A counted day shows all gold. */
-let secState = { day: '', d: {} };
+let stepProgress = { day: '', d: {} };
 try {
-  secState = JSON.parse(localStorage.getItem(LS_KEY + '-step') || 'null') || secState;
+  stepProgress = JSON.parse(localStorage.getItem(LS_KEY + '-step') || 'null') || stepProgress;
 } catch (e) {}
 function stepMap() {
   const t = new Date().toDateString();
-  if (secState.day !== t) secState = { day: t, d: {} };
-  return secState.d;
+  if (stepProgress.day !== t) stepProgress = { day: t, d: {} };
+  return stepProgress.d;
 }
 function stepCount(k) {
   const m = stepMap();
   if (state.days[k]) return PR_N;
   return Math.min(PR_N, m[k] || 0);
 }
-function stepState(k, n) {
-  stepMap()[k] = n;
+function saveSteps() {
   try {
-    localStorage.setItem(LS_KEY + '-step', JSON.stringify(secState));
+    localStorage.setItem(LS_KEY + '-step', JSON.stringify(stepProgress));
   } catch (err) {}
 }
-function clearSecGold(k) {
+function stepState(k, n) {
+  stepMap()[k] = n;
+  saveSteps();
+}
+function clearSteps(k) {
   const m = stepMap();
   delete m[k];
-  try {
-    localStorage.setItem(LS_KEY + '-step', JSON.stringify(secState));
-  } catch (err) {}
+  saveSteps();
   if (!$('prayOverlay').hidden && prayCtx.k === k) drawSteps();
 }
 $('prayBody').addEventListener('click', e => {

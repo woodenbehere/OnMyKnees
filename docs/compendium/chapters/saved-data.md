@@ -14,8 +14,9 @@ The app remembers everything in the phone browser's **localStorage**: text store
 | `onmyknees-data-bible` | `dr` or `web`, the Bible for the daily Scripture | No |
 | `onmyknees-data-fs` | The prayer text size, 0 to 5 | No |
 | `onmyknees-data-step` | How far you are in today's prayers ([[prayers/0720-progress.js]]) | No |
+| `onmyknees-data-backup` | When the last backup was saved, and until when the reminder is put off ([[app/0915-backup-reminder.js]]) | No |
 
-The last three are named by adding to `LS_KEY` (`LS_KEY + '-bible'`), which is why they read `onmyknees-data-…`.
+The last four are named by adding to `LS_KEY` (`LS_KEY + '-bible'`), which is why they read `onmyknees-data-…`.
 
 ## The history: `state`
 
@@ -52,5 +53,5 @@ Everything is keyed by **day key** (`YYYY-MM-DD`, see [[days-and-dates]]), so "w
 
 ## Where the history can be lost
 
-- Clearing the browser's site data, or uninstalling the app on some phones, removes localStorage. [[app/0950-start-up.js]] asks the browser to keep the storage (`navigator.storage.persist()`), which most browsers grant to an installed app, but a **backup** is the only real safeguard.
-- Restoring a backup replaces the history without asking first: see the [review list](#/issues).
+- Clearing the browser's site data, or uninstalling the app on some phones, removes localStorage. [[app/0950-start-up.js]] asks the browser to keep the storage (`navigator.storage.persist()`), which most browsers grant to an installed app, but a **backup** is the only real safeguard, which is why the app reminds you to save one.
+- Restoring a backup replaces the history, after asking and saying what's in the file and on the phone.

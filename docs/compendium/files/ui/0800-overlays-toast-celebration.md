@@ -6,13 +6,13 @@ summary: Showing and hiding pop-ups, closing them, the toast message, and the sp
 The file's title.
 
 @@ show
-**`show(id)`** and **`hide(id)`**: un-hide or hide an element by id. Every pop-up (`.overlay`) is a full-screen dimmed layer holding a sheet; showing one is just removing `hidden`.
+**`show(id)`** and **`hide(id)`**: un-hide or hide an element by id. Every pop-up (`.overlay`) is a full-screen dimmed layer holding a sheet; showing one is just removing `hidden`. Hiding one also calls [[riseSun]]: if a sunrise was waiting behind it, the home screen may now be in view.
 
 @@ "document.querySelectorAll('.overlay').forEach(o =>"
-A tap on the dimmed area outside a pop-up's sheet closes it (the tap's target is the overlay itself, not something inside). For the achievement pop-up it also empties the queue of medals still to show.
+A tap on the dimmed area outside a pop-up's sheet closes it (the tap's target is the overlay itself, not something inside). On the confirm box, it counts as **Keep it** (so a calendar day you were unmarking comes back). For the achievement pop-up it also empties the queue of medals still to show.
 
 @@ "document.addEventListener('keydown', e => {"
-**Escape** closes every pop-up at once, including the prayer sheet, and empties the medal queue. The PIN screen isn't an `.overlay`, so Escape never gets past it.
+**Escape** closes every pop-up at once, including the prayer sheet, empties the medal queue, and lets a waiting sunrise play. On the confirm box it's **Keep it** instead, and closes nothing else. The PIN screen isn't an `.overlay`, so Escape never gets past it.
 
 @@ toastT
 **`toastT`**: the timer that will hide the toast.

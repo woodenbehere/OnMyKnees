@@ -42,8 +42,6 @@ The file's title.
 - **Otherwise**: the step's title, "· 5 of 8", the swipe hint ("Swipe ←" on the first step, "Swipe ← →" after), the sub-line, the words, and **‹ Back** (disabled on step 1) and **Amen ›** (**Amen ✓** on the last). On step 4 with a resolution, **Choose another** clears it and redraws in place.
 
 @@ setStep
-**`setStep(n, viaSwipe)`**: every move goes through here. Keep `n` between 0 and 8; do nothing if it's unchanged; save it ([[stepState]]); redraw, popping the newly said icon if moving forward.
+**`setStep(n)`**: every move goes through here. Keep `n` between 0 and 8; do nothing if it's unchanged; save it ([[stepState]]); redraw, popping the newly said icon if moving forward.
 
 Then keep the icons in view: if the row is above the top of the sheet (hidden under the header) or below its middle, scroll smoothly so it sits 4 px under the header. When the eighth is said and the morning isn't counted, scroll the finish button into view a moment later.
-
-`viaSwipe` is passed by swipes and the controller but isn't used.

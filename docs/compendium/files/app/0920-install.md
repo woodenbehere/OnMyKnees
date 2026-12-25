@@ -18,10 +18,10 @@ On Android, Chrome offers to install by sending `beforeinstallprompt`. The app k
 Once installed: hide the button, and "Installed. Look for the sunrise and cross on your home screen."
 
 @@ "if (isIOS) btn.hidden = false;"
-On an iPhone there's no such event, so the button shows at once. Elsewhere it shows after 2.5 seconds even if no event came, so browsers without one still get the steps.
+On an iPhone there's no such event, but **Add to Home Screen** always works in Safari, so the button shows at once. Anywhere else, it only shows once the browser has offered its own prompt: a browser that can't install the app doesn't get a button with steps that don't exist. (Until v13 it showed after 2.5 seconds everywhere.)
 
 @@ "function guide() {"
-**`guide()`**: the pop-up with three numbered steps: Share, **Add to Home Screen**, **Add** on an iPhone; the browser's menu, **Install app**, confirm elsewhere.
+**`guide()`**: the pop-up with three numbered steps: Share, **Add to Home Screen**, **Add** on an iPhone; the browser's menu, **Install app**, confirm elsewhere (only reached now if a browser's prompt was offered and then lost).
 
 @@ "btn.onclick = async () => {"
 The button: if Chrome's prompt was kept, show it and hide the button if accepted; otherwise show the steps. **Got it** closes them.

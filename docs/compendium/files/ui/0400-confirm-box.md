@@ -16,4 +16,4 @@ The file's title, and the two callbacks waiting for an answer: **`confirmCb`** f
 @@ "$('confirmYes').onclick = () => {"
 The yes button: close, forget both callbacks, then run the yes callback. Forgetting them *before* running means a callback that opens another confirm box can't be confused with the old one.
 
-Closing the box another way (Escape, or a tap outside it, see [[ui/0800-overlays-toast-celebration.js]]) runs neither callback, so the calendar day doesn't come back then.
+Escape, or a tap outside the box, presses **Keep it** for you ([[ui/0800-overlays-toast-celebration.js]]), so the cancel callback always runs.

@@ -10,6 +10,3 @@ summary: The dimmed layer, the sheets that rise from the bottom, the sticky head
 
 @@ ".sheet-head {"
 **The sheet's header** sticks to the top as the sheet scrolls, so the title and controls are always reachable. **×** is a round 44 px button.
-
-@@ ".pray-intent {"
-`.pray-intent`: unused here (an intention box from another app).

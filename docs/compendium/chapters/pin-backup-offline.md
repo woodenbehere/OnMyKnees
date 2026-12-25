@@ -46,18 +46,19 @@ And the history itself isn't locked at all: it sits in storage as plain text. So
 
 ### Forgetting it
 
-A forgotten PIN can't be recovered. **Forgot PIN?** offers **Erase and start over**: it deletes the PIN and the history, so a backup is the way back. (This path currently stops partway: see the [review list](#/issues).)
+A forgotten PIN can't be recovered. **Forgot PIN?** offers **Erase and start over**: it deletes the PIN, the history and today's progress, and asks for a new PIN, so a backup is the way back.
 
 ## Clearing history
 
 **Clear history** (in red, under the cards) deletes every prayed morning, resolution, reflection and achievement. With a PIN set, the PIN screen asks for it, saying exactly what will be deleted, so a stray tap can't wipe anything. In the blank copy without a PIN, a confirm box asks instead.
 
-This is where the bug kept from v2 lives: [[clearAll]] calls a function that no longer exists, so the wipe stops partway. The details, and the fix, are first on the [review list](#/issues).
+Until v13 this stopped partway: [[clearAll]] called a function removed in v2. It's fixed, and the smoke test now clears the history and checks everything is back to 0.
 
 ## Backups
 
 - **Save a backup** downloads `on-my-knees-backup-2026-12-24.json`: the whole of `state`, as readable JSON. Not the PIN, the theme or today's progress.
-- **Restore a backup** reads such a file. It checks the file has a `days` object (otherwise: "That file isn't an On My Knees backup"), replaces the history with it, works out the achievements again, and redraws. It doesn't ask first, and doesn't merge: whatever was on the phone is replaced.
+- **Restore a backup** reads such a file. It checks the file has a `days` object (otherwise: "That file isn't an On My Knees backup"). If the phone already has history, it asks first, saying what each holds: "The backup (saved Thu, Dec 4, 2026) has 40 mornings and 21 resolutions. It will replace everything on this phone now: 52 mornings, 30 resolutions and 4 reflections." Only **Replace** restores; it replaces rather than merges, then works out the achievements again and redraws ([[app/0910-backup.js]]).
+- **The reminder.** Once there's a week of mornings, a gentle note under the header suggests a backup: at once if you've never saved one, then 30 days after each. **Later** quiets it for a week ([[app/0915-backup-reminder.js]]).
 
 ## Installing
 
@@ -65,7 +66,7 @@ Installed to the home screen, the app opens full-screen like any other, with the
 
 - On Android, Chrome offers its own install prompt (`beforeinstallprompt`); the button opens it.
 - On an iPhone there's no such prompt, so the button shows three steps: Share, **Add to Home Screen**, **Add**.
-- Elsewhere, after 2.5 seconds the button appears anyway and shows the general steps.
+- Elsewhere, a browser that never offers to install gets no button.
 
 ## Offline: the service worker
 

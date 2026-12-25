@@ -5,21 +5,25 @@ function show(id) {
 }
 function hide(id) {
   $(id).hidden = true;
+  riseSun(); // a sunrise waiting behind this pop-up can now be seen
 }
 document.querySelectorAll('.overlay').forEach(o =>
   o.addEventListener('click', e => {
     if (e.target === o) {
+      if (o.id === 'confirmOverlay') return $('confirmNo').click(); // a tap outside means “Keep it”
       if (o.id === 'badgeOverlay') {
         badgeQueue = [];
       }
-      o.hidden = true;
+      hide(o.id);
     }
   })
 );
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    if (!$('confirmOverlay').hidden) return $('confirmNo').click(); // Escape on the confirm box means “Keep it”, and nothing else closes
     badgeQueue = [];
     document.querySelectorAll('.overlay').forEach(o => (o.hidden = true));
+    riseSun();
   }
 });
 let toastT;

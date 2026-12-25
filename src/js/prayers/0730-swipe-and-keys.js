@@ -40,7 +40,7 @@ function endSwipe() {
       if (dx > 0) toast('Unmark the day to change its prayers');
       return;
     }
-    setStep(stepCount(k) + (dx < 0 ? 1 : -1), true);
+    setStep(stepCount(k) + (dx < 0 ? 1 : -1));
   }
 }
 $('prayBody').addEventListener('touchend', endSwipe);

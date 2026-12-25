@@ -53,9 +53,9 @@ Narrower phones get small adjustments: under 430 px the install button loses its
 
 ## The stylesheets
 
-The 29 files in `src/css/` are joined in number order, and **order matters**: when two rules style the same thing equally specifically, the later one wins. That's why [[src/css/0130-calendar-marks.css]], which paints prayed days morning blue, comes after [[src/css/0040-calendar.css]], which paints them pale copper (left from the app these styles were adapted from).
+The 25 files in `src/css/` are joined in number order, and **order matters**: when two rules style the same thing equally specifically, the later one wins. So a rule meant to override another has to come after it, and a narrow-screen `@media` block has to come after the rules it adjusts.
 
-Several files hold styles nothing uses any more: collapsible sections, an intentions journal, Rosary roses on medals. They do no harm, but they make the stylesheets harder to read; they're listed on the [review list](#/issues).
+Until v13, several files held styles nothing used (collapsible sections, an intentions journal, Rosary roses on medals). They were removed, and the smoke test's screenshots before and after showed no difference.
 
 ## Motion
 

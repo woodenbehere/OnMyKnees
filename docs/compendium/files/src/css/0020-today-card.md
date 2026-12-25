@@ -3,7 +3,7 @@ title: The today card and buttons
 summary: The day’s theme, the gentle note, the buttons, and the backup line.
 ---
 @@ ^
-The big theme line and the Scripture reference under it. `.count-text` is unused, left from another app.
+The big theme line and the Scripture reference under it.
 
 @@ ".note {"
 **The gentle note**: a soft yellow box ([[drawDailyNote]]).

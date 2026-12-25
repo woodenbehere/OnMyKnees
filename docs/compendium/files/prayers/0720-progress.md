@@ -5,7 +5,7 @@ summary: How far you are in a day’s prayers, saved on every step; taps on icon
 See [[swipe-and-resume]].
 
 @@ ^
-The file's title, and **`secState`**: the progress, `{ day, d }`, where `day` is the date it belongs to (as `toDateString()`, "Thu Dec 24 2026") and `d` maps day keys to counts. (The name is from when the prayers were sections.)
+The file's title, and **`stepProgress`**: the progress, `{ day, d }`, where `day` is the date it belongs to (as `toDateString()`, "Thu Dec 24 2026") and `d` maps day keys to counts. (Until v13 it was called `secState`, from when the prayers were sections.)
 
 @@ "try {"
 Load the saved progress.
@@ -16,11 +16,14 @@ Load the saved progress.
 @@ stepCount
 **`stepCount(k)`**: how many steps of day `k` are said, 0 to 8. A counted day is always 8.
 
+@@ saveSteps
+**`saveSteps()`**: write the progress to storage. The one place that does, used by the next two and by clearing history ([[clearAll]]).
+
 @@ stepState
 **`stepState(k, n)`**: set day `k`'s count and save it at once, so the place survives closing the app.
 
-@@ clearSecGold
-**`clearSecGold(k)`**: forget day `k`'s progress (used when unmarking a day), and redraw the row if that day's sheet is open.
+@@ clearSteps
+**`clearSteps(k)`**: forget day `k`'s progress (used when unmarking a day), and redraw the row if that day's sheet is open.
 
 @@ "$('prayBody').addEventListener('click', e => {"
 One listener for taps in the sheet's body:

@@ -18,7 +18,7 @@ const BADGES = [
   B('total365', '365 Mornings', 'Pray on 365 mornings in all', 'rings', '365'),
   B('week', 'A Full Week', 'Pray every morning of one week, Sunday to Saturday', 'week'),
   B('month', 'A Full Month', 'Pray every morning of one calendar month', 'month'),
-  B('early', 'Before Sunrise', 'Finish your prayers before 7 in the morning', 'clock'),
+  B('early', 'Before 7 AM', 'Finish your prayers before 7 in the morning', 'clock'),
   B('sundays', 'Four Sundays', 'Pray on four Sundays in a row', 'cross', '4'),
   B('resol1', 'First Resolution', 'Choose your first “Today I will…” resolution', 'check'),
   B('resol30', '30 Resolutions', 'Choose a resolution on 30 different days', 'check', '30'),
@@ -31,12 +31,39 @@ const BADGES = [
     'book'
   ),
   B('holyFamily', 'The Holy Family', 'Pray on the Feast of the Holy Family, the Sunday after Christmas', 'family'),
-  B('joseph', 'Husband of Mary', 'Pray on the Solemnity of St. Joseph, March 19', 'lily'),
+  B('joseph', 'Husband of Mary', 'Pray on the Solemnity of St. Joseph, March 19 (or the day it moves to)', 'lily'),
 ];
 // Feast of the Holy Family: the Sunday between December 26 and 31, or December 30 when Christmas is a Sunday
 function holyFamilyK(y) {
   for (let d = 26; d <= 31; d++) if (new Date(y, 11, d).getDay() === 0) return `${y}-12-${d}`;
   return `${y}-12-30`;
+}
+/* Easter Sunday in year y (the Gregorian computus), as a day key */
+function easterK(y) {
+  const a = y % 19,
+    b = Math.floor(y / 100),
+    c = y % 100,
+    d = Math.floor(b / 4),
+    e = b % 4,
+    f = Math.floor((b + 8) / 25),
+    g = Math.floor((b - f + 1) / 3),
+    h = (19 * a + b - d - g + 15) % 30,
+    i = Math.floor(c / 4),
+    k = c % 4,
+    l = (32 + 2 * e + 2 * i - h - k) % 7,
+    m = Math.floor((a + 11 * h + 22 * l) / 451),
+    month = Math.floor((h + l - 7 * m + 114) / 31),
+    day = ((h + l - 7 * m + 114) % 31) + 1;
+  return `${y}-${pad(month)}-${pad(day)}`;
+}
+/* The days that earn "Husband of Mary" in year y: March 19 itself, and the day the solemnity moves to that year:
+   in Holy Week, the Saturday before Palm Sunday; on a Sunday of Lent, Monday the 20th. */
+function josephKs(y) {
+  const j = `${y}-03-19`,
+    palm = addDays(easterK(y), -7);
+  if (j >= palm) return [j, addDays(palm, -1)]; // Holy Week (March 19 can never reach Easter itself)
+  if (fromDk(j).getDay() === 0) return [j, `${y}-03-20`];
+  return [j];
 }
 function earnedDates() {
   const D = state.days,
@@ -63,8 +90,7 @@ function earnedDates() {
     (months[k.slice(0, 7)] = months[k.slice(0, 7)] || []).push(k);
     if (isEarly(k, D[k])) earliest('early', at(k));
     if (k === holyFamilyK(d.getFullYear())) earliest('holyFamily', at(k));
-    const j = `${d.getFullYear()}-03-19`;
-    if (k === j || (fromDk(j).getDay() === 0 && k === `${d.getFullYear()}-03-20`)) earliest('joseph', at(k));
+    if (josephKs(d.getFullYear()).includes(k)) earliest('joseph', at(k));
   }
   for (const m in months) {
     const [y, mo] = m.split('-').map(Number);
@@ -104,14 +130,21 @@ function earnedDates() {
 function evalBadges(announce) {
   const e = earnedDates(),
     fresh = [];
+  let changed = false;
   for (const b of BADGES) {
     if (e[b.id] && !state.badges[b.id]) {
       state.badges[b.id] = e[b.id];
       fresh.push(b);
-    } else if (e[b.id] && state.badges[b.id] !== e[b.id]) state.badges[b.id] = e[b.id];
-    else if (!e[b.id] && state.badges[b.id]) delete state.badges[b.id];
+      changed = true;
+    } else if (e[b.id] && state.badges[b.id] !== e[b.id]) {
+      state.badges[b.id] = e[b.id];
+      changed = true;
+    } else if (!e[b.id] && state.badges[b.id]) {
+      delete state.badges[b.id];
+      changed = true;
+    }
   }
-  save();
+  if (changed) save(); // only when a medal was added, moved or taken back
   drawBadges();
   if (announce && fresh.length) showBadges(fresh, true);
 }

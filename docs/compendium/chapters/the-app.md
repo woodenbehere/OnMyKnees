@@ -37,7 +37,7 @@ shots: 390-light-1-home, 390-light-2-prayers-start
 - **Your Mornings**: six numbers: mornings prayed, days in a row, longest streak, this month, before 7 AM, reflections ([[drawStats]]).
 - **Achievements**: 23 medals, from the first morning to a year unbroken, and feasts like the Holy Family and St. Joseph ([[achievements]]).
 - **Picking up where you left off**: close the prayers halfway, and reopening them jumps back to your place ([[swipe-and-resume]]).
-- **Around the app**: a PIN lock, backup and restore, light and dark, installing to the home screen, and working offline ([[pin-backup-offline]]).
+- **Around the app**: a PIN lock, backup and restore (with a gentle reminder to save one), light and dark, installing to the home screen, and working offline ([[pin-backup-offline]]).
 
 ## What the app is not
 

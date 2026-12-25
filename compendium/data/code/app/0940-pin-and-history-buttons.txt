@@ -44,7 +44,7 @@ $('forgotBtn').onclick = () => {
     try {
       localStorage.removeItem(PIN_KEY);
       localStorage.removeItem(LS_KEY);
-      localStorage.removeItem(LS_KEY + '-sec');
+      localStorage.removeItem(LS_KEY + '-step');
     } catch (e) {}
     pinRec = null;
     clearAll();

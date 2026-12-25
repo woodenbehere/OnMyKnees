@@ -74,9 +74,8 @@ function clearAll() {
   state.updatedAt = Date.now();
   editing = false;
   calMonth = null;
-  secState = { day: '', d: {} };
-  // eslint-disable-next-line no-undef -- known bug: saveSec() no longer exists (see the compendium's review list); left as is on purpose
-  saveSec();
+  stepProgress = { day: '', d: {} };
+  saveSteps();
   save();
   render();
 }

@@ -32,7 +32,7 @@ svg(dawnSvg(false), { width: 320, caption: 'Before you pray: the sun waits at th
 svg(dawnSvg(true), { width: 320, caption: 'Once you have prayed: it has risen' });
 ```
 
-The sun's `transform` has a 1.4-second transition in [[src/css/0120-on-my-knees.css]], meant to let it rise as you finish. It never plays, though: [[render]] rebuilds the card, and the new sun is drawn already risen, so there's no old position to move from. That's on the [review list](#/issues).
+When you finish, you see the sun come up: [[addDay]] marks today's sunrise as waiting, the card is drawn with the sun still at the horizon, and [[riseSun]] raises it a moment later, so the 1.4-second transition in [[src/css/0120-on-my-knees.css]] plays. If the prayers or a new medal are covering the card, it waits until you close them. (Until v13 the card was redrawn with the sun already up, and the transition never played.)
 
 ## The card's words and buttons
 
