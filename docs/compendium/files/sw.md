@@ -10,7 +10,7 @@ See [[pin-backup-offline]]. Registered by [[app/0950-start-up.js]].
 @@ "self.addEventListener("install""
 **install**: save `CORE` in the new cache, then take over at once instead of waiting for every open tab to close (`skipWaiting`).
 
-**activate**: delete every cache that isn't this version's, and take charge of open pages straight away (`clients.claim`).
+**Activate**: delete this app's own older caches (names starting `onmyknees-v`, checked by **`OWN_CACHE`**), and take charge of open pages straight away (`clients.claim`). All the Parden Web Apps share one address, `woodenbehere.github.io`, and so one set of caches; clearing only its own means an update to this app no longer deletes the other apps' offline copies, or the Code Compendium's.
 
 @@ "self.addEventListener("fetch""
 **fetch**, for every request the page makes (only `GET`s):

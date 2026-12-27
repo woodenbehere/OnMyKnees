@@ -2,6 +2,10 @@
 
 Newest first. Each version matches the footer and the cache name in sw.js.
 
+## v14 — 2026-12-27
+
+- An update to this app no longer clears the other Parden apps' offline copies. All the apps share one address (woodenbehere.github.io) and so one set of caches; the service worker now clears only this app's own old caches.
+
 ## v13 — 2026-12-25
 
 Every item on the compendium's review list, fixed:
